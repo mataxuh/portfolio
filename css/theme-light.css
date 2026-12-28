@@ -1,0 +1,72 @@
+/* =============================================================================
+   THEME LIGHT - soft grey background, off-white cards, dark ink text, deep teal accent
+   (the "was ..." notes beside each colour are the previous brighter values)
+   Link this file AFTER css/style.css (and after any <style> block in the page).
+   This is the only theme file you link. It loads the shared rules and the dark
+   theme by itself. Light is the default; the nav toggle switches to dark by
+   setting data-theme="dark" on <html> (see js/main.js).
+   ============================================================================= */
+
+@import url("theme-common.css");
+@import url("theme-dark.css");
+
+:root,
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  /* Backgrounds */
+  --bg:             #EBEEF1;   /* was #F7F8FA */
+  --bg-card:        #F7F8F9;   /* was #FFFFFF */
+  --bg-nav:         rgba(247, 248, 249, 0.98);   /* was rgba(255, 255, 255, 0.98) */
+
+  /* Text */
+  --text:           #0F1C2E;
+  --text-mid:       #3E4A5A;
+  --text-soft:      #525D6B;   /* was #5B6675 */
+
+  /* Accent (deep teal) */
+  --accent:         #0F766E;
+  --accent-hover:   #115E59;
+  --accent-lt:      #0F766E;
+  --accent-rgb:     15, 118, 110;
+
+  /* Borders and tags */
+  --border:         #D8DEE3;   /* was #E3E7EB */
+  --tag-bg:         rgba(15, 118, 110, 0.08);
+  --tag-text:       #0F766E;
+
+  /* Status colours (darker so they stay readable on white) */
+  --success:        #047857;
+  --success-rgb:    4, 120, 87;
+  --danger:         #DC2626;
+  --warning:        #B45309;
+  --warning-rgb:    180, 83, 9;
+  --sim:            #475569;
+  --sim-rgb:        71, 85, 105;
+
+  /* Icons, surfaces and shadows */
+  --icon:           #0F766E;
+  --surface-weak:   rgba(15, 28, 46, 0.045);   /* was rgba(15, 28, 46, 0.04) */
+  --surface-faint:  rgba(15, 28, 46, 0.025);   /* was rgba(15, 28, 46, 0.02) */
+  --shadow:         0 4px 24px rgba(15, 28, 46, 0.08);
+  --card-shadow:    0 1px 2px rgba(15, 28, 46, 0.05);
+
+  /* Hero */
+  --photo-border:   #D8DEE3;   /* was #E3E7EB */
+  --photo-shadow:   0 1px 2px rgba(15, 28, 46, 0.06), 0 16px 40px rgba(15, 28, 46, 0.12);
+  --glow-alpha:     0.08;
+  --glow-alpha-2:   0.04;
+
+  /* Three.js particle background (read by the script in index.html) */
+  --particle-node:    #0F766E;
+  --particle-line:    #14B8A6;
+  --particle-opacity: 0.35;
+  --pattern-opacity:  0.05;   /* was 0.035 */
+  --nav-shadow:      0 4px 18px rgba(15, 28, 46, 0.08);
+
+  /* Footer: solid and darker than the page, in both themes */
+  --footer-bg:      #0E2227;
+  --footer-border:  rgba(255, 255, 255, 0.08);
+  --footer-text:    #A9BDBF;
+  --footer-hover:   #FFFFFF;
+}

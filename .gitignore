@@ -1,0 +1,7 @@
+# Files that stay on this computer and are not uploaded to GitHub or Vercel
+PROJECT_BIBLE.md
+docs/
+
+# System files
+.DS_Store
+Thumbs.db

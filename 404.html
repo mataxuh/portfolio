@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="theme-color" content="#EBEEF1"/>
+  <meta name="robots" content="noindex"/>
+  <title>Page not found | Muhammad Rabiu</title>
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg"/>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+
+  <!-- Main Stylesheet and Theme -->
+  <!-- Paths start with "/" so they work wherever the 404 page is shown -->
+  <link rel="stylesheet" href="/css/style.css"/>
+  <link rel="stylesheet" href="/css/theme-light.css"/>
+
+  <style>
+    /* 404 page only */
+    .notfound {
+      min-height: calc(100vh - 64px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 60px 24px;
+    }
+
+    .notfound-code {
+      font-family: var(--font-heading);
+      font-size: 96px;
+      font-weight: 700;
+      letter-spacing: -3px;
+      color: var(--accent-lt);
+      line-height: 1;
+      margin-bottom: 16px;
+    }
+
+    .notfound h1 {
+      font-family: var(--font-heading);
+      font-size: 28px;
+      font-weight: 700;
+      margin-bottom: 12px;
+      color: var(--text);
+    }
+
+    .notfound p {
+      color: var(--text-soft);
+      max-width: 420px;
+      margin: 0 auto 32px;
+      line-height: 1.7;
+    }
+
+    .notfound-actions {
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVIGATION -->
+  <nav>
+    <a href="/index.html" class="nav-logo-mark" style="text-decoration:none;">
+      <span style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:17px;color:#fff;letter-spacing:-0.5px;">
+        MR<span style="color:var(--accent-lt);">.</span>
+      </span>
+      <span style="width:1px;height:16px;background:rgba(37,99,235,0.5);margin:0 10px;display:inline-block;border-radius:1px;"></span>
+      <span style="font-family:'Space Grotesk',sans-serif;font-weight:400;font-size:14px;color:var(--accent-lt);letter-spacing:2px;text-transform:uppercase;opacity:0.9;">Mataxuh</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="/index.html">Home</a></li>
+      <li><a href="/pages/about.html">About</a></li>
+      <li><a href="/pages/skills.html">Skills</a></li>
+      <li><a href="/pages/projects.html">Projects</a></li>
+      <li><a href="/pages/experience.html">Experience</a></li>
+      <li><a href="/pages/contact.html" class="nav-cta">Contact Me</a></li>
+    </ul>
+    <button class="nav-hamburger" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <div class="page-wrapper">
+    <section class="notfound">
+      <div>
+        <div class="notfound-code">404</div>
+        <h1>This page does not exist</h1>
+        <p>The link may be broken or the page may have moved. Use one of the links below to get back on track.</p>
+        <div class="notfound-actions">
+          <a href="/index.html" class="btn btn-primary"><i class="fa-solid fa-house"></i> Back to Home</a>
+          <a href="/pages/projects.html" class="btn btn-outline"><i class="fa-solid fa-briefcase"></i> View Projects</a>
+          <a href="/pages/contact.html" class="btn btn-outline"><i class="fa-solid fa-paper-plane"></i> Contact Me</a>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,1124 @@
+/* =============================================================================
+   MUHAMMAD RABIU - PORTFOLIO STYLESHEET
+   Author       : Muhammad Rabiu (Mataxuh)
+   Description  : Main stylesheet for personal portfolio website
+   Last Updated : 2025
+   ============================================================================= */
+
+
+/* =============================================================================
+   1. CSS VARIABLES (Design Tokens)
+      Change colors, fonts, and spacing here — it applies site-wide.
+   ============================================================================= */
+
+:root {
+  /* Background colors */
+  --bg:           #0a0f1e;   /* Main page background */
+  --bg-card:      #111827;   /* Card/panel background */
+  --bg-nav:       rgba(10, 15, 30, 0.95); /* Navbar background */
+
+  /* Text colors */
+  --text:         #f1f5f9;   /* Primary text (white-ish) */
+  --text-mid:     #94a3b8;   /* Secondary text (medium grey) */
+  --text-soft:    #64748b;   /* Tertiary text (soft grey) */
+
+  /* Brand accent color — change this to update the whole site's accent */
+  --accent:       #2563eb;   /* Blue */
+  --accent-lt:    #3b82f6;   /* Lighter blue */
+
+  /* Borders and dividers */
+  --border:       #1e293b;
+
+  /* Tag/badge colors */
+  --tag-bg:       rgba(37, 99, 235, 0.12);
+  --tag-text:     #60a5fa;
+
+  /* Status colors */
+  --success:      #10b981;   /* Green */
+  --danger:       #ef4444;   /* Red */
+  --warning:      #f59e0b;   /* Yellow */
+
+  /* Typography */
+  --font:         'Inter', sans-serif;
+  --font-heading: 'Space Grotesk', sans-serif;
+
+  /* Layout */
+  --radius:       8px;
+  --radius-lg:    12px;
+  --shadow:       0 4px 24px rgba(0, 0, 0, 0.4);
+}
+
+
+/* =============================================================================
+   2. RESET & BASE STYLES
+   ============================================================================= */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--text);
+  font-size: 15px;
+  line-height: 1.6;
+  min-height: 100vh;
+
+  /* Page fade-in on load */
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+a {
+  color: var(--accent-lt);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+a:hover {
+  color: var(--text);
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+
+/* =============================================================================
+   3. NAVIGATION BAR
+   ============================================================================= */
+
+nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  background: var(--bg-nav);
+  border-bottom: 1px solid var(--border);
+  backdrop-filter: blur(12px);
+  padding: 0 40px;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Logo */
+.nav-logo {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: -0.3px;
+}
+
+.nav-logo span {
+  color: var(--accent-lt);
+}
+
+/* Nav links */
+.nav-links {
+  display: flex;
+  gap: 32px;
+  list-style: none;
+}
+
+.nav-links a {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-mid);
+  transition: color 0.2s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  color: var(--text);
+}
+
+/* Contact button in nav */
+.nav-cta {
+  background: var(--accent);
+  color: #fff !important;
+  padding: 8px 20px;
+  border-radius: var(--radius);
+  font-size: 14px;
+  font-weight: 600;
+  transition: background 0.2s;
+}
+
+.nav-cta:hover {
+  background: var(--accent-lt) !important;
+  color: #fff !important;
+}
+
+/* Mobile hamburger menu button */
+.nav-hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 4px;
+}
+
+.nav-hamburger span {
+  display: block;
+  width: 24px;
+  height: 2px;
+  background: var(--text);
+  border-radius: 2px;
+  transition: all 0.3s;
+}
+
+/* Nav logo wordmark (MR. | MATAXUH) */
+.nav-logo-mark {
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+}
+
+
+/* =============================================================================
+   4. PAGE WRAPPER
+      Adds top padding to push content below the fixed nav
+   ============================================================================= */
+
+.page-wrapper {
+  padding-top: 64px;
+  min-height: 100vh;
+}
+
+
+/* =============================================================================
+   5. SECTION LAYOUT & LABELS
+   ============================================================================= */
+
+section {
+  padding: 80px 40px;
+}
+
+.section-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* Small label above section title (e.g. "FEATURED WORK") */
+.section-tag {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--accent-lt);
+  margin-bottom: 10px;
+}
+
+/* Main section heading */
+.section-title {
+  font-family: var(--font-heading);
+  font-size: 36px;
+  font-weight: 700;
+  letter-spacing: -0.8px;
+  margin-bottom: 10px;
+  color: var(--text);
+}
+
+/* Subtitle below section heading */
+.section-sub {
+  font-size: 16px;
+  color: var(--text-soft);
+  max-width: 560px;
+  margin-bottom: 48px;
+  line-height: 1.7;
+}
+
+
+/* =============================================================================
+   6. BUTTONS
+   ============================================================================= */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 28px;
+  border-radius: var(--radius);
+  font-size: 15px;
+  font-weight: 600;
+  transition: all 0.2s;
+  cursor: pointer;
+  border: none;
+  font-family: var(--font);
+  text-decoration: none;
+}
+
+/* Solid blue button */
+.btn-primary {
+  background: var(--accent);
+  color: #fff;
+}
+
+.btn-primary:hover {
+  background: var(--accent-lt);
+  color: #fff;
+  transform: translateY(-1px);
+  box-shadow: 0 8px 24px rgba(37, 99, 235, 0.4);
+}
+
+/* Outlined button */
+.btn-outline {
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+
+.btn-outline:hover {
+  border-color: var(--accent-lt);
+  color: var(--accent-lt);
+  transform: translateY(-1px);
+}
+
+/* Green outlined download button */
+.btn-outline[download]:hover {
+  background: rgba(16, 185, 129, 0.1);
+  border-color: var(--success);
+}
+
+
+/* =============================================================================
+   7. ABOUT PAGE — Highlight Cards
+   ============================================================================= */
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: start;
+}
+
+.about-text p {
+  color: var(--text-mid);
+  margin-bottom: 16px;
+  line-height: 1.8;
+  font-size: 15px;
+}
+
+.about-text p:last-child {
+  margin-bottom: 0;
+}
+
+.about-highlights {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Individual highlight card (Education, Location, etc.) */
+.highlight-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+  will-change: transform;
+}
+
+.highlight-card:hover {
+  border-color: var(--accent);
+  transform: translateY(-3px) scale(1.01);
+  box-shadow: 0 8px 24px rgba(37, 99, 235, 0.15);
+}
+
+/* Icon box inside highlight card */
+.highlight-icon {
+  width: 40px;
+  height: 40px;
+  background: var(--tag-bg);
+  border-radius: var(--radius);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 17px;
+  flex-shrink: 0;
+  color: #ffffff;  /* White icons */
+}
+
+/* Override individual icon colors where needed */
+.highlight-icon .fa-trophy     { color: var(--warning); }
+.highlight-icon .fa-circle-check { color: var(--success); }
+
+.highlight-title {
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 4px;
+  color: var(--text);
+}
+
+.highlight-desc {
+  font-size: 13px;
+  color: var(--text-soft);
+  line-height: 1.5;
+}
+
+
+/* =============================================================================
+   8. SKILLS PAGE — Skill Cards and Tags
+   ============================================================================= */
+
+.skills-bg {
+  background: rgba(255, 255, 255, 0.015);
+}
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+/* Individual skill category card */
+.skill-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+  transition: border-color 0.2s, transform 0.2s;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.skill-card:hover {
+  border-color: var(--accent);
+}
+
+/* Icon at top of each skill card */
+.skill-card-icon {
+  font-size: 22px;
+  margin-bottom: 12px;
+  color: #ffffff;  /* White icons for skill cards */
+}
+
+.skill-card-title {
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 14px;
+  color: var(--text);
+}
+
+/* Tag container */
+.skill-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+/* Individual skill tag */
+.skill-tag {
+  background: var(--tag-bg);
+  color: var(--tag-text);
+  font-size: 12px;
+  font-weight: 500;
+  padding: 3px 10px;
+  border-radius: 20px;
+  border: 1px solid rgba(37, 99, 235, 0.2);
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+  cursor: default;
+  display: inline-block;
+}
+
+.skill-tag:hover {
+  transform: translateY(-2px) scale(1.06);
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+  background: rgba(37, 99, 235, 0.2);
+}
+
+/* Purple variant for AI tool tags */
+.skill-tag.ai {
+  background: rgba(139, 92, 246, 0.1);
+  color: #a78bfa;
+  border-color: rgba(139, 92, 246, 0.2);
+}
+
+
+/* =============================================================================
+   9. PROJECTS PAGE — Project Cards
+   ============================================================================= */
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+  grid-auto-flow: dense;   /* lets a small card fill the gap beside the full-width featured card */
+}
+
+/* Individual project card */
+.project-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.project-card:hover {
+  border-color: var(--accent);
+  box-shadow: 0 12px 32px rgba(37, 99, 235, 0.15);
+}
+
+/* Featured (wide) project card */
+.project-card.featured {
+  grid-column: span 2;
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 32px;
+}
+
+/* Row with icon and status badge */
+.project-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+/* Project icon */
+.project-icon {
+  font-size: 26px;
+  color: #ffffff;  /* White icons for all projects */
+}
+
+/* YouTube icon stays red — override white */
+.project-icon .fa-youtube {
+  color: #ff0000;
+}
+
+/* Status badge (Live, Published, etc.) */
+.project-badge {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 20px;
+  background: rgba(16, 185, 129, 0.1);
+  color: var(--success);
+  border: 1px solid rgba(16, 185, 129, 0.2);
+}
+
+.project-badge.wip {
+  background: rgba(245, 158, 11, 0.1);
+  color: var(--warning);
+  border-color: rgba(245, 158, 11, 0.2);
+}
+
+.project-badge.sim {
+  background: rgba(99, 102, 241, 0.1);
+  color: #818cf8;
+  border-color: rgba(99, 102, 241, 0.2);
+}
+
+.project-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text);
+  font-family: var(--font-heading);
+}
+
+.project-desc {
+  font-size: 13.5px;
+  color: var(--text-soft);
+  line-height: 1.65;
+}
+
+/* Date badge below title */
+.project-date {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11.5px;
+  color: var(--text-soft);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border);
+  padding: 3px 10px;
+  border-radius: 20px;
+  width: fit-content;
+}
+
+/* Screenshot placeholder grid */
+.project-screenshots {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.screenshot-slot {
+  aspect-ratio: 16 / 10;
+  background: rgba(255, 255, 255, 0.04);
+  /*background: rgba(18, 20, 23, 0.5);*/
+  border: 1px dashed var(--border);
+  border-radius: 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  font-size: 10px;
+  color: var(--text-soft);
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s;
+  overflow: hidden;      /* clips the image cleanly to the slot */
+  position: relative;    /* lets the image position absolutely inside */
+}
+
+.screenshot-slot:hover {
+  border-color: var(--accent-lt);
+  background: rgba(37, 99, 235, 0.05);
+  box-shadow: 0 0 0 1px var(--accent-lt);
+}
+
+/* When a real screenshot is added, it fills the slot but the border stays */
+.screenshot-slot img {
+  position: absolute;
+  inset: 0;              /* fills the full slot */
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 5px;    /* 1px less than slot to stay inside border */
+  transition: transform 0.3s ease;
+}
+
+/* Zoom on hover when a real screenshot is present */
+.screenshot-slot:hover img {
+  transform: scale(1.04);
+}
+
+/* Lightbox overlay on screenshot hover */
+.screenshot-slot::after {
+  content: '\f065';     /* fa-expand icon */
+  font-family: "Font Awesome 6 Free";
+  font-weight: 900;
+  position: absolute;
+  inset: 0;
+  background: rgba(10, 15, 30, 0.5);
+  color: #fff;
+  font-size: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.2s;
+  border-radius: 5px;
+}
+
+.screenshot-slot:hover::after {
+  opacity: 1;
+}
+
+/* Hide the expand overlay when slot is empty (no img child) */
+.screenshot-slot:not(:has(img))::after {
+  display: none;
+}
+
+.screenshot-slot i {
+  font-size: 18px;
+  color: var(--text-soft);
+  position: relative;   /* sits above the ::after overlay */
+  z-index: 1;
+}
+
+.screenshot-slot span {
+  position: relative;
+  z-index: 1;
+}
+
+/* Tech stack tags */
+.project-stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.stack-tag {
+  font-size: 11px;
+  font-weight: 500;
+  padding: 3px 9px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text-mid);
+  border: 1px solid var(--border);
+}
+
+/* Project links row */
+.project-links {
+  display: flex;
+  gap: 14px;
+}
+
+.proj-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--accent-lt);
+  transition: color 0.2s;
+  text-decoration: none;
+}
+
+.proj-link:hover {
+  color: var(--text);
+}
+
+
+/* =============================================================================
+   10. EXPERIENCE PAGE — Timeline
+   ============================================================================= */
+
+.exp-bg {
+  background: rgba(255, 255, 255, 0.015);
+}
+
+/* Timeline wrapper */
+.timeline {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  padding-left: 32px;
+}
+
+/* Vertical line down the timeline */
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 7px;
+  top: 8px;
+  bottom: 8px;
+  width: 2px;
+  background: var(--border);
+}
+
+.timeline-item {
+  position: relative;
+  padding-bottom: 36px;
+  transition: transform 0.2s ease;
+}
+
+.timeline-item:last-child {
+  padding-bottom: 0;
+}
+
+.timeline-item:hover {
+  transform: translateX(4px);
+}
+
+/* Blue dot on the timeline */
+.timeline-dot {
+  position: absolute;
+  left: -29px;
+  top: 6px;
+  width: 14px;
+  height: 14px;
+  background: var(--accent);
+  border-radius: 50%;
+  border: 2px solid var(--bg);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.3);
+}
+
+.timeline-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 4px;
+}
+
+.timeline-role {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.timeline-date {
+  font-size: 12px;
+  color: var(--text-soft);
+  white-space: nowrap;
+  padding-top: 2px;
+}
+
+.timeline-org {
+  font-size: 13px;
+  color: var(--accent-lt);
+  margin-bottom: 10px;
+  font-weight: 500;
+}
+
+.timeline-bullets {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.timeline-bullets li {
+  font-size: 13.5px;
+  color: var(--text-soft);
+  padding-left: 14px;
+  position: relative;
+  line-height: 1.6;
+}
+
+.timeline-bullets li::before {
+  content: '-';
+  position: absolute;
+  left: 0;
+  color: var(--accent-lt);
+}
+
+
+/* =============================================================================
+   11. CONTACT PAGE — Cards and Form
+   ============================================================================= */
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: start;
+}
+
+.contact-info {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Individual contact card (email, phone, etc.) */
+.contact-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px 20px;
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  transition: border-color 0.2s, transform 0.2s;
+  will-change: transform;
+}
+
+.contact-card:hover {
+  border-color: var(--accent);
+}
+
+/* Icon box inside contact card */
+.contact-icon {
+  width: 38px;
+  height: 38px;
+  min-width: 38px;
+  background: var(--tag-bg);
+  border-radius: var(--radius);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  color: #ffffff;  /* White icons for contact cards */
+}
+
+.contact-label {
+  font-size: 11px;
+  color: var(--text-soft);
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  margin-bottom: 2px;
+  font-weight: 500;
+}
+
+.contact-value {
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--text);
+}
+
+/* Copy email button */
+.copy-email-btn {
+  background: none;
+  border: 1px solid var(--border);
+  color: var(--text-soft);
+  padding: 5px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  transition: all 0.2s;
+  flex-shrink: 0;
+  font-family: var(--font);
+}
+
+.copy-email-btn:hover {
+  border-color: var(--accent-lt);
+  color: var(--accent-lt);
+}
+
+/* Contact form panel */
+.contact-form {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 32px;
+}
+
+.form-group {
+  margin-bottom: 18px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-mid);
+  margin-bottom: 7px;
+}
+
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 11px 14px;
+  font-size: 14px;
+  color: var(--text);
+  font-family: var(--font);
+  transition: border-color 0.2s;
+  outline: none;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  border-color: var(--accent);
+}
+
+.form-group textarea {
+  height: 110px;
+  resize: vertical;
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+  color: var(--text-soft);
+}
+
+.form-submit {
+  width: 100%;
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius);
+  padding: 13px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: var(--font);
+  transition: background 0.2s, transform 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.form-submit:hover {
+  background: var(--accent-lt);
+  transform: translateY(-1px);
+}
+
+
+/* =============================================================================
+   12. FOOTER
+   ============================================================================= */
+
+footer {
+  border-top: 1px solid var(--border);
+  padding: 28px 40px;
+}
+
+.footer-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.footer-copy {
+  font-size: 13px;
+  color: var(--text-soft);
+}
+
+/* Social icon links in footer */
+.footer-links {
+  display: flex;
+  gap: 20px;
+}
+
+.footer-links a {
+  font-size: 17px;
+  color: var(--text-soft);
+  transition: color 0.2s, transform 0.2s;
+}
+
+.footer-links a:hover {
+  color: var(--text);
+  transform: translateY(-2px);
+}
+
+
+/* =============================================================================
+   13. HERO SOCIAL PILLS
+      (small pill buttons under the hero CTA buttons)
+   ============================================================================= */
+
+.hero-social-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-soft);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border);
+  padding: 5px 12px;
+  border-radius: 20px;
+  text-decoration: none;
+  transition: all 0.2s;
+}
+
+.hero-social-pill:hover {
+  border-color: var(--accent-lt);
+  color: var(--accent-lt);
+  background: rgba(37, 99, 235, 0.08);
+}
+
+
+/* =============================================================================
+   14. 3D EFFECTS & ANIMATIONS
+   ============================================================================= */
+
+/* Floating animation for the hero photo card */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-12px); }
+}
+
+/* Slide in from right (used for toast notifications) */
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(20px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+/* Pulse animation for the green "available" dot */
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: 0.5; transform: scale(1.3); }
+}
+
+/* Cursor blink in typing animation */
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0; }
+}
+
+/* VanillaTilt glare inherits border radius */
+.js-tilt-glare {
+  border-radius: inherit;
+}
+
+/* Stat cards on hover */
+.hero-stat {
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  cursor: default;
+}
+
+.hero-stat:hover {
+  transform: translateY(-4px) scale(1.04);
+  border-color: var(--accent);
+  box-shadow: 0 8px 24px rgba(37, 99, 235, 0.2);
+}
+
+
+/* =============================================================================
+   15. FA ICON SIZING IN CARDS
+   ============================================================================= */
+
+.highlight-icon i,
+.contact-icon i {
+  font-size: 16px;
+}
+
+.project-icon i {
+  font-size: 24px;
+}
+
+.skill-card-icon i {
+  font-size: 20px;
+}
+
+
+/* =============================================================================
+   16. RESPONSIVE — Tablet and Mobile
+   ============================================================================= */
+
+@media (max-width: 900px) {
+  nav { padding: 0 24px; }
+
+  /* Hide nav links on mobile, show hamburger */
+  .nav-links { display: none; }
+  .nav-hamburger { display: flex; }
+
+  /* Open mobile menu */
+  .nav-links.open {
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    top: 64px;
+    left: 0;
+    right: 0;
+    background: var(--bg-nav);
+    padding: 24px;
+    gap: 20px;
+    border-bottom: 1px solid var(--border);
+    z-index: 999;
+  }
+
+  section { padding: 60px 24px; }
+  .about-grid { grid-template-columns: 1fr; }
+  .skills-grid { grid-template-columns: 1fr 1fr; }
+  .projects-grid { grid-template-columns: 1fr; }
+  .project-card.featured { grid-column: span 1; grid-template-columns: 1fr; }
+  .contact-grid { grid-template-columns: 1fr; }
+  .footer-inner { flex-direction: column; text-align: center; }
+  .section-title { font-size: 28px; }
+}
+
+@media (max-width: 560px) {
+  .skills-grid { grid-template-columns: 1fr; }
+  .project-screenshots { grid-template-columns: repeat(2, 1fr); }
+}

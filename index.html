@@ -1,0 +1,1055 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="theme-color" content="#EBEEF1"/>
+  <meta name="description" content="Muhammad Rabiu - IT Support and IoT Developer. Final year IT student building web, mobile, IoT and AI projects."/>
+  <title>Muhammad Rabiu | IT Support & IoT Developer</title>
+
+  <meta property="og:type" content="website"/>
+  <meta property="og:title" content="Muhammad Rabiu | IT Support & IoT Developer"/>
+  <meta property="og:description" content="Final-year IT student at UniSIRAJ building web, mobile, IoT and AI projects. Open to internships in Malaysia and remote."/>
+  <meta property="og:image" content="https://YOUR-SITE.vercel.app/images/og-preview.png"/>
+  <meta property="og:url" content="https://YOUR-SITE.vercel.app/"/>
+  <meta name="twitter:card" content="summary_large_image"/>
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="favicon.svg"/>
+
+  <!-- Google Fonts -->
+  <link rel="preload" href="vendor/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin/>
+  <link rel="stylesheet" href="vendor/fonts/fonts.css"/>
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="vendor/fontawesome/css/all.min.css"/>
+
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="css/style.css"/>
+
+  <!-- Three.js — used for the IoT particle background in the hero -->
+  <!-- Loaded with defer so it does not block page rendering -->
+  <script src="vendor/three/three.min.js" defer></script>
+
+  <!-- VanillaTilt — 3D card tilt effect -->
+  <script src="vendor/vanilla-tilt/vanilla-tilt.min.js" defer></script>
+
+  <style>
+    /* ==========================================================
+       HOMEPAGE-ONLY STYLES
+       These styles only apply to index.html (the hero section).
+       General site styles are in css/style.css.
+       ========================================================== */
+
+    /* --- Hero Section Layout --- */
+    .hero {
+      min-height: calc(100vh - 64px);
+      display: grid;
+      grid-template-columns: 1fr 380px;
+      gap: 64px;
+      align-items: center;
+      padding: 80px;
+      position: relative;
+      overflow: hidden;
+      background: var(--bg);
+    }
+
+    /* --- IoT Particle Canvas (Three.js renders here) --- */
+    /* Sits behind all content at low opacity for subtlety */
+    #particle-canvas {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      opacity: 0.22;           /* Keep subtle — adjust between 0.1 and 0.3 */
+      pointer-events: none;    /* Clicks pass through to content below */
+      z-index: 0;
+    }
+
+    /* --- Blue radial glows for depth --- */
+    .hero-glow-1 {
+      position: absolute;
+      top: -120px; left: -120px;
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(37,99,235,0.2) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .hero-glow-2 {
+      position: absolute;
+      bottom: -80px; right: 300px;
+      width: 350px; height: 350px;
+      background: radial-gradient(circle, rgba(99,102,241,0.1) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Content sits above the canvas */
+    .hero-left,
+    .hero-right { position: relative; z-index: 1; }
+
+    /* --- Available badge (green pill at top of hero) --- */
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(16,185,129,0.08);
+      border: 1px solid rgba(16,185,129,0.25);
+      color: #10b981;
+      font-size: 13px;
+      font-weight: 500;
+      padding: 6px 14px;
+      border-radius: 20px;
+      margin-bottom: 28px;
+      font-family: var(--font-heading);
+    }
+
+    /* Pulsing green dot inside the badge */
+    .hero-badge-dot {
+      width: 6px; height: 6px;
+      background: #10b981;
+      border-radius: 50%;
+      animation: pulse 1.4s ease-in-out infinite;
+      flex-shrink: 0;
+    }
+
+    /* --- Main heading --- */
+    .hero h1 {
+      font-family: var(--font-heading);
+      font-size: 64px;
+      font-weight: 700;
+      line-height: 1.0;
+      letter-spacing: -2px;
+      margin-bottom: 16px;
+      color: var(--text);
+    }
+
+    /* --- Typing animation row --- */
+    .hero-typing-wrapper {
+      display: flex;
+      align-items: center;
+      height: 36px;
+      margin-bottom: 24px;
+    }
+
+    .hero-typing {
+      font-size: 22px;
+      font-weight: 500;
+      color: var(--accent-lt);
+      font-family: var(--font-heading);
+    }
+
+    /* Blinking cursor next to typed text */
+    .hero-cursor {
+      display: inline-block;
+      width: 2px;
+      height: 26px;
+      background: var(--accent-lt);
+      margin-left: 2px;
+      border-radius: 1px;
+      animation: blink 1s infinite;
+    }
+
+    .hero-desc {
+      font-size: 16px;
+      color: var(--text-soft);
+      line-height: 1.75;
+      max-width: 500px;
+      margin-bottom: 40px;
+    }
+
+    /* --- CTA buttons row --- */
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 32px;
+    }
+
+    /* --- Social pill links below buttons --- */
+    .hero-social {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* --- Profile photo card --- */
+    .photo-card {
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid rgba(37,99,235,0.3);
+      box-shadow:
+        0 0 0 1px rgba(37,99,235,0.1),
+        0 24px 48px rgba(0,0,0,0.5),
+        0 0 60px rgba(37,99,235,0.15);
+      background: var(--bg-card);
+      /* Floating animation — gentle up/down movement */
+      animation: float 4s ease-in-out infinite;
+    }
+
+    .photo-card img {
+      width: 100%;
+      height: 380px;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+      filter: brightness(0.95) contrast(1.05);
+    }
+
+    /* Gradient overlay at the bottom of the photo */
+    .photo-card-overlay {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      background: linear-gradient(to top, rgba(10,15,30,0.95) 0%, rgba(10,15,30,0.3) 60%, transparent 100%);
+      padding: 24px 20px 18px;
+    }
+
+    .photo-card-name {
+      font-size: 15px;
+      font-weight: 700;
+      color: #fff;
+      font-family: var(--font-heading);
+      margin-bottom: 2px;
+    }
+
+    .photo-card-role {
+      font-size: 11.5px;
+      color: rgba(255,255,255,0.55);
+    }
+
+    /* "Open to Work" badge top-right of photo */
+    .photo-card-badge {
+      position: absolute;
+      top: 14px; right: 14px;
+      background: rgba(16,185,129,0.15);
+      border: 1px solid rgba(16,185,129,0.35);
+      color: #10b981;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 20px;
+      backdrop-filter: blur(8px);
+    }
+
+    /* --- Stats row below photo card --- */
+    .hero-stats-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .hero-stat {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 10px;
+      text-align: center;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      cursor: default;
+    }
+
+    .hero-stat:hover {
+      transform: translateY(-4px) scale(1.04);
+      border-color: var(--accent);
+      box-shadow: 0 8px 24px rgba(37,99,235,0.2);
+    }
+
+    .hero-stat-num {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--accent-lt);
+      display: block;
+      font-family: var(--font-heading);
+      letter-spacing: -0.5px;
+    }
+
+    .hero-stat-label {
+      font-size: 10px;
+      color: var(--text-soft);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-top: 2px;
+    }
+
+    /* --- Featured Projects section below hero --- */
+    .featured-section {
+      padding: 80px 80px;
+    }
+
+    /* --- Slide-in animation for toast notifications --- */
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateX(20px); }
+      to   { opacity: 1; transform: translateX(0); }
+    }
+
+    /* --- Responsive adjustments for this page --- */
+    @media (max-width: 1024px) {
+      .hero { grid-template-columns: 1fr; padding: 60px 40px; min-height: auto; }
+      .hero h1 { font-size: 48px; }
+      .hero-right { max-width: 380px; }
+      .photo-card img { height: 320px; }
+      .featured-section { padding: 60px 40px; }
+    }
+
+    @media (max-width: 680px) {
+      .hero { padding: 40px 24px; }
+      .hero h1 { font-size: 38px; letter-spacing: -1.5px; }
+      .hero-typing { font-size: 18px; }
+      .featured-section { padding: 60px 24px; }
+
+      /* Buttons: "View My Work" on its own full-width row, the two others share the next row */
+      .hero-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+      .hero-actions .btn { justify-content: center; min-height: 48px; padding: 12px 16px; }
+      .hero-actions .btn:first-child { grid-column: 1 / -1; }
+
+      /* Easier to tap: social links at least 44px high, text a little larger.
+         Only GitHub, LinkedIn and Email on a phone; the rest stay on desktop and in the footer. */
+      .hero-social { gap: 10px; }
+      .hero-social-pill { min-height: 44px; padding: 0 18px; font-size: 13px; }
+      .hero-social-extra { display: none; }
+
+      /* Order on a phone: name, role, text and buttons, then the photo (full size),
+         the key facts overlapping its bottom edge, and the social links last.
+         The two hero columns dissolve so every piece can be placed in that order. */
+      .hero { gap: 0; }
+      .hero-left, .hero-right { display: contents; }
+      .hero-left > * { order: 1; position: relative; z-index: 1; }
+      .hero-badge { justify-self: start; }          /* keep the pill as wide as its text */
+      .photo-card { order: 2; }
+      .photo-card img { height: auto; aspect-ratio: 1 / 1; }
+      .hero-stats-row {
+        order: 3;
+        position: relative;
+        z-index: 2;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 8px;
+        margin: -36px 14px 0;          /* overlaps the bottom edge of the photo */
+      }
+      .hero-stat { padding: 12px 4px; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18); }
+      .hero-stat-num { font-size: 18px; }
+      .hero-stat-label { font-size: 9px; letter-spacing: 0.3px; }
+      .hero-left > .hero-social { order: 4; margin-top: 28px; }
+    }
+
+    /* --- Highlights strip (Gold Medal, Dean's List, JAKSA) under the hero --- */
+    .highlights-section { padding: 8px 80px 0; }
+    .highlight-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    .highlight-strip a.highlight-card { text-decoration: none; color: inherit; }
+
+    @media (max-width: 1024px) { .highlights-section { padding: 8px 40px 0; } }
+    @media (max-width: 680px) {
+      .highlights-section { padding: 8px 24px 0; }
+      .highlight-strip { grid-template-columns: 1fr; }
+    }
+
+    /* --- Testimonials (quotes from lecturers) --- */
+    .testimonial-section { padding: 64px 80px 0; }
+    .testimonial-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .testimonial-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--accent);
+      border-radius: var(--radius-lg);
+      padding: 26px 24px;
+      box-shadow: var(--card-shadow, none);
+      display: flex;
+      flex-direction: column;
+    }
+    .testimonial-icon { color: var(--accent-lt); font-size: 18px; margin-bottom: 14px; display: block; opacity: 0.8; }
+    .testimonial-text { font-size: 14.5px; line-height: 1.75; color: var(--text-mid); }
+    .testimonial-text p + p { margin-top: 10px; }
+    .testimonial-author { margin-top: auto; padding-top: 20px; font-size: 12.5px; color: var(--text-soft); line-height: 1.6; }
+    .testimonial-author strong { display: block; font-size: 14px; color: var(--text); }
+    .testimonial-author a { font-weight: 500; }
+
+    @media (max-width: 1024px) {
+      .testimonial-section { padding: 48px 40px 0; }
+      .testimonial-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 680px) {
+      .testimonial-section { padding: 40px 24px 0; }
+      .testimonial-card { padding: 22px 20px; }
+    }
+  </style>
+  <!-- Light Theme Stylesheet -->
+  <link rel="stylesheet" href="css/theme-light.css"/>
+  <!-- Structured data: helps search engines understand who this site is about -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Muhammad Rabiu",
+    "alternateName": "Mataxuh",
+    "jobTitle": "IT Support & IoT Developer",
+    "description": "Final-year IT student at UniSIRAJ building web, mobile, IoT and AI projects.",
+    "sameAs": [
+      "https://github.com/mataxuh",
+      "https://www.linkedin.com/in/muhammad-rabiu-iot-my/"
+    ]
+  }
+  </script>
+
+</head>
+<body>
+
+  <!-- =========================================================
+       NAVIGATION
+       "My Contact" label used on homepage only.
+       All other pages use "Contact Me".
+       ========================================================= -->
+  <nav>
+    <a href="index.html" class="nav-logo-mark" style="text-decoration:none;">
+      <span style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:17px;color:#fff;letter-spacing:-0.5px;">
+        MR<span style="color:var(--accent-lt);">.</span>
+      </span>
+      <span style="width:1px;height:16px;background:rgba(37,99,235,0.5);margin:0 10px;display:inline-block;border-radius:1px;"></span>
+      <span style="font-family:'Space Grotesk',sans-serif;font-weight:400;font-size:14px;color:var(--accent-lt);letter-spacing:2px;text-transform:uppercase;opacity:0.9;">Mataxuh</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html" class="active">Home</a></li>
+      <li><a href="pages/about.html">About</a></li>
+      <li><a href="pages/skills.html">Skills</a></li>
+      <li><a href="pages/projects.html">Projects</a></li>
+      <li><a href="pages/experience.html">Experience</a></li>
+      <li><a href="pages/contact.html" class="nav-cta">My Contact</a></li>
+    </ul>
+    <button class="nav-hamburger" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <div class="page-wrapper">
+
+    <!-- =========================================================
+         HERO SECTION
+         ========================================================= -->
+    <section class="hero">
+
+      <!-- IoT particle network canvas (Three.js renders here) -->
+      <canvas id="particle-canvas"></canvas>
+
+      <!-- Decorative glows -->
+      <div class="hero-glow-1"></div>
+      <div class="hero-glow-2"></div>
+
+      <!-- LEFT: Text content -->
+      <div class="hero-left">
+
+        <!-- Available badge -->
+        <div class="hero-badge">
+          <!-- Three pulsing dots = actively looking signal -->
+          <span class="hero-badge-dot" style="animation-delay:0s;"></span>
+          <span class="hero-badge-dot" style="animation-delay:0.3s;"></span>
+          <span class="hero-badge-dot" style="animation-delay:0.6s;"></span>
+          Available for Internships - Malaysia & Remote
+        </div>
+
+        <!-- Name -->
+        <h1>Muhammad<br/>Rabiu</h1>
+
+        <!-- Typing animation — titles cycle through automatically -->
+        <div class="hero-typing-wrapper">
+          <span class="hero-typing" id="typingText"></span>
+          <span class="hero-cursor"></span>
+        </div>
+
+        <!-- Short bio -->
+        <p class="hero-desc">
+          Final-year IT student at UniSIRAJ (CGPA 3.67) building web, mobile,
+          IoT and AI projects - from campus web apps to Android apps, IoT
+          systems and cloud AI agents.
+        </p>
+
+        <!-- CTA buttons -->
+        <div class="hero-actions">
+          <a href="pages/projects.html" class="btn btn-primary">
+            <i class="fa-solid fa-briefcase"></i> View My Work
+          </a>
+          <a href="pages/contact.html" class="btn btn-outline">
+            <i class="fa-solid fa-paper-plane"></i> Get In Touch
+          </a>
+          <!-- CV download — file must be in assets/Muhammad_Rabiu_Academic_CV.pdf -->
+          <a href="assets/Muhammad_Rabiu_Academic_CV.pdf" download
+             class="btn btn-outline"
+             style="border-color:rgba(16,185,129,0.4);color:#10b981;">
+            <i class="fa-solid fa-download"></i>Get My CV
+          </a>
+        </div>
+
+        <!-- Social pills -->
+        <!-- To add/remove a social, copy or delete a pill link below -->
+        <div class="hero-social">
+          <a href="https://github.com/mataxuh" target="_blank" class="hero-social-pill">
+            <i class="fa-brands fa-github"></i> GitHub
+          </a>
+          <a href="https://www.linkedin.com/in/muhammad-rabiu-iot-my/" target="_blank" class="hero-social-pill">
+            <i class="fa-brands fa-linkedin"></i> LinkedIn
+          </a>
+          <a href="https://www.facebook.com/mr.mataxuh" target="_blank" class="hero-social-pill hero-social-extra">
+            <i class="fa-brands fa-facebook"></i> Facebook
+          </a>
+          <a href="https://www.instagram.com/mr_mataxuh" target="_blank" class="hero-social-pill hero-social-extra">
+            <i class="fa-brands fa-instagram"></i> Instagram
+          </a>
+          <a href="https://x.com/mr_mataxuh" target="_blank" class="hero-social-pill hero-social-extra">
+            <i class="fa-brands fa-x-twitter"></i> X
+          </a>
+          <a href="mailto:muhammadrabiumtz@gmail.com" class="hero-social-pill">
+            <i class="fa-solid fa-envelope"></i> Email
+          </a>
+        </div>
+
+      </div><!-- /hero-left -->
+
+      <!-- RIGHT: Photo card + stats -->
+      <div class="hero-right">
+
+        <!-- Profile photo card -->
+        <!-- To swap the photo, replace profile1.jpeg with your new image -->
+        <div class="photo-card">
+          <img src="images/profiles/profile4.jpeg" alt="Muhammad Rabiu - IT Support and IoT Developer" loading="eager"/>
+          <!------------
+          <div class="photo-card-overlay">
+            <div class="photo-card-name">Muhammad Rabiu</div>
+            <div class="photo-card-role">IT Support & IoT Developer · UniSIRAJ, Malaysia</div>
+          </div>
+          ---------->
+          <div class="photo-card-badge">Open to Work</div>
+        </div>
+
+        <!-- Stats row below photo -->
+        <!-- Update numbers here as they change -->
+        <div class="hero-stats-row">
+          <div class="hero-stat">
+            <span class="hero-stat-num">3.67</span>
+            <div class="hero-stat-label">CGPA</div>
+          </div>
+          <div class="hero-stat">
+            <span class="hero-stat-num">10+</span>
+            <div class="hero-stat-label">Projects</div>
+          </div>
+          <div class="hero-stat" title="500+ connections on LinkedIn">
+            <span class="hero-stat-num">500+</span>
+            <div class="hero-stat-label"><i class="fa-brands fa-linkedin" aria-hidden="true" style="margin-right:4px;"></i>Network</div>
+          </div>
+          <div class="hero-stat">
+            <span class="hero-stat-num">4</span>
+            <div class="hero-stat-label">Languages</div>
+          </div>
+        </div>
+
+      </div><!-- /hero-right -->
+    </section><!-- /hero -->
+
+
+    <!-- =========================================================
+         HIGHLIGHTS STRIP
+         Short recognition row under the hero. Each card links to the
+         full Achievements section on the Experience page.
+         ========================================================= -->
+    <section class="highlights-section">
+      <div class="section-inner">
+        <div class="highlight-strip">
+
+          <a href="pages/experience.html#achievements" class="highlight-card">
+            <div class="highlight-icon"><i class="fa-solid fa-medal" style="color:var(--warning);"></i></div>
+            <div>
+              <div class="highlight-title">Gold Medal, UniSID 2026</div>
+              <div class="highlight-desc">Led a team of five with the UniSIRAJ CIA Helpdesk Agent</div>
+            </div>
+          </a>
+
+          <a href="pages/experience.html#achievements" class="highlight-card">
+            <div class="highlight-icon"><i class="fa-solid fa-award" style="color:var(--warning);"></i></div>
+            <div>
+              <div class="highlight-title">Dean's List Award x4</div>
+              <div class="highlight-desc">UniSIRAJ, Semesters 3, 4, 5 and 6</div>
+            </div>
+          </a>
+
+          <a href="pages/experience.html#jaksa" class="highlight-card">
+            <div class="highlight-icon"><i class="fa-solid fa-people-group"></i></div>
+            <div>
+              <div class="highlight-title">Deputy Head, JAKSA</div>
+              <div class="highlight-desc">Student community at UniSIRAJ, 2026 to 2027</div>
+            </div>
+          </a>
+
+        </div>
+      </div>
+    </section><!-- /highlights -->
+
+
+    <!-- =========================================================
+         TESTIMONIALS
+         Lecturers quoted word for word, with their permission.
+         Each quote comes from the letter or LinkedIn recommendation named under it.
+         ========================================================= -->
+    <section class="testimonial-section" id="recommendations">
+      <div class="section-inner">
+        <span class="section-tag">Recommendations</span>
+        <h2 class="section-title">What My Lecturers Say</h2>
+        <div class="testimonial-grid">
+
+          <figure class="testimonial-card">
+            <i class="fa-solid fa-quote-left testimonial-icon"></i>
+            <blockquote class="testimonial-text">
+              <p>His studies in Information Technology have provided him with a foundation in computer systems, networking, programming, and the integration of hardware and software technologies.</p>
+              <p>[...] Mr. Muhammad has demonstrated analytical thinking, problem-solving abilities, and passion to learn new concepts.</p>
+            </blockquote>
+            <figcaption class="testimonial-author">
+              <strong>Mr. Izwan Nurli bin Mat Bistaman</strong>
+              Head of Department, Information Technology, UniSIRAJ<br/>
+              Reference letter, Nov 2026
+            </figcaption>
+          </figure>
+
+          <figure class="testimonial-card">
+            <i class="fa-solid fa-quote-left testimonial-icon"></i>
+            <blockquote class="testimonial-text">
+              <p>Importantly, the candidate is highly reliable, punctual, and responsible &mdash; a true timekeeper who values commitments and deadlines.</p>
+              <p>[...] Future employers should strongly consider this candidate for their professionalism, integrity, and strong potential for growth.</p>
+            </blockquote>
+            <figcaption class="testimonial-author">
+              <strong>Dr. Hasrul Hashom, PhD</strong>
+              Former lecturer, UniSIRAJ<br/>
+              <a href="https://www.linkedin.com/in/muhammad-rabiu-iot-my/details/recommendations/" target="_blank" rel="noopener">LinkedIn recommendation, Feb 2026</a>
+            </figcaption>
+          </figure>
+
+          <figure class="testimonial-card">
+            <i class="fa-solid fa-quote-left testimonial-icon"></i>
+            <blockquote class="testimonial-text">
+              <p>He is hardworking, disciplined, and eager to improve his knowledge and skills.</p>
+              <p>[...] He is capable of working independently and collaborating with others, and he approaches his responsibilities with a sense of commitment and professionalism.</p>
+            </blockquote>
+            <figcaption class="testimonial-author">
+              <strong>Ts. Mohd Zaki bin Shahabuddin</strong>
+              Lecturer, Faculty of Muamalat, Management and Technology (FMPT), UniSIRAJ<br/>
+              Reference letter, Nov 2026
+            </figcaption>
+          </figure>
+
+        </div>
+      </div>
+    </section><!-- /testimonials -->
+
+
+    <!-- =========================================================
+         FEATURED PROJECTS PREVIEW
+         Shows 3 top projects. Full list is on projects.html.
+         ========================================================= -->
+    <section class="featured-section">
+      <div class="section-inner">
+
+        <span class="section-tag">Featured Work</span>
+        <h2 class="section-title">Things I've Built</h2>
+        <p class="section-sub">Real projects across web, mobile, IoT and AI.</p>
+
+        <div class="projects-grid">
+
+          <!-- Featured: CFCM (full width) -->
+          <div class="project-card featured"
+               data-tilt data-tilt-max="4"
+               data-tilt-speed="400">
+            <div>
+              <div class="project-header">
+                <div class="project-icon"><i class="fa-solid fa-globe"></i></div>
+                <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;">
+                  <span class="project-badge sim">Course Mini Project</span>
+                  <span class="project-badge">Live</span>
+                </div>
+              </div>
+              <div class="project-title" style="font-size:18px;">
+                Campus Facility Complaint Management System (CFCMS) UniSIRAJ
+              </div>
+              <div class="project-date" style="margin:8px 0;">
+                <i class="fa-regular fa-calendar"></i> Apr 2026
+              </div>
+              <p class="project-desc">
+                A full web application for UniSIRAJ students and staff to submit
+                and track campus facility complaints. Handled all project planning,
+                UI decisions, testing, and deployment. Claude AI assisted with
+                coding implementation.
+              </p>
+              <div class="project-stack" style="margin-top:12px;">
+                <span class="stack-tag">React.js</span>
+                <span class="stack-tag">Vite</span>
+                <span class="stack-tag">Tailwind CSS</span>
+                <span class="stack-tag">Vercel</span>
+              </div>
+            </div>
+            <div style="display:flex;flex-direction:column;justify-content:space-between;gap:16px;">
+              <div style="background:rgba(37,99,235,0.05);border:1px solid var(--border);border-radius:10px;padding:18px;flex:1;">
+                <div style="font-size:11px;color:var(--text-soft);margin-bottom:10px;text-transform:uppercase;letter-spacing:0.8px;font-weight:500;">Key Features</div>
+                <div style="display:flex;flex-direction:column;gap:7px;">
+                  <div style="font-size:13px;color:var(--text-mid);display:flex;align-items:center;gap:8px;"><span style="color:#10b981;">✓</span> Submit facility complaints online</div>
+                  <div style="font-size:13px;color:var(--text-mid);display:flex;align-items:center;gap:8px;"><span style="color:#10b981;">✓</span> Track complaint status in real time</div>
+                  <div style="font-size:13px;color:var(--text-mid);display:flex;align-items:center;gap:8px;"><span style="color:#10b981;">✓</span> Fully responsive UI</div>
+                  <div style="font-size:13px;color:var(--text-mid);display:flex;align-items:center;gap:8px;"><span style="color:#10b981;">✓</span> Deployed live on Vercel</div>
+                </div>
+              </div>
+              <div class="project-links">
+                <a href="https://unisiraj-bpk-campus-facility.vercel.app/" target="_blank" class="proj-link">
+                  <i class="fa-solid fa-arrow-up-right-from-square"></i> Live Demo
+                </a>
+                <a href="https://github.com/mataxuh/cfcms-unisiraj" target="_blank" class="proj-link">
+                  <i class="fa-brands fa-github"></i> GitHub
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- XuhQuest -->
+          <div class="project-card"
+               data-tilt data-tilt-max="7"
+               data-tilt-speed="400">
+            <div class="project-header">
+              <div class="project-icon"><i class="fa-solid fa-mobile-screen"></i></div>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;">
+                <span class="project-badge sim">Course Mini Project</span>
+                <span class="project-badge">Published</span>
+              </div>
+            </div>
+            <div class="project-title">XuhQuest - Islamic Knowledge Quiz App</div>
+            <div class="project-date"><i class="fa-regular fa-calendar"></i> Jun 2026</div>
+            <p class="project-desc">
+              Gamified Android quiz app. Responsible for architecture, feature
+              design, testing, and full release. Published as a signed APK on GitHub.
+            </p>
+            <div class="project-stack">
+              <span class="stack-tag">Kotlin</span>
+              <span class="stack-tag">Android Studio</span>
+              <span class="stack-tag">GitHub</span>
+            </div>
+            <div class="project-links">
+              <a href="https://github.com/mataxuh/XuhQuest/releases/tag/v1.0.1" target="_blank" class="proj-link">
+                <i class="fa-brands fa-github"></i> Release
+              </a>
+              <a href="https://github.com/mataxuh/XuhQuest/releases/download/v1.0.1/XuhQuest-v1.0.1-release.apk" target="_blank" class="proj-link">
+                <i class="fa-solid fa-download"></i> APK
+              </a>
+            </div>
+          </div>
+
+          <!-- YouTube Clone -->
+          <div class="project-card"
+               data-tilt data-tilt-max="7"
+               data-tilt-speed="400">
+            <div class="project-header">
+              <div class="project-icon"><i class="fa-brands fa-youtube"></i></div>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;">
+                <span class="project-badge sim">Side Project</span>
+                <span class="project-badge">Live</span>
+              </div>
+            </div>
+            <div class="project-title">YouTube.Com UI Clone</div>
+            <div class="project-date"><i class="fa-regular fa-calendar"></i> Sep 2026</div>
+            <p class="project-desc">
+              Pixel-accurate YouTube homepage in pure HTML and CSS - no frameworks.
+              Responsive sidebar, hover effects, full video grid from scratch.
+            </p>
+            <div class="project-stack">
+              <span class="stack-tag">HTML5</span>
+              <span class="stack-tag">CSS3</span>
+              <span class="stack-tag">GitHub Pages</span>
+            </div>
+            <div class="project-links">
+              <a href="https://mataxuh.github.io/youtube-ui-clone/" target="_blank" class="proj-link">
+                <i class="fa-solid fa-arrow-up-right-from-square"></i> Live
+              </a>
+              <a href="https://github.com/mataxuh/youtube-ui-clone" target="_blank" class="proj-link">
+                <i class="fa-brands fa-github"></i> GitHub
+              </a>
+            </div>
+          </div>
+
+        </div><!-- /projects-grid -->
+
+        <div style="text-align:center;margin-top:40px;">
+          <a href="pages/projects.html" class="btn btn-outline">
+            View All 10 Projects <i class="fa-solid fa-arrow-right"></i>
+          </a>
+        </div>
+
+      </div><!-- /section-inner -->
+    </section><!-- /featured -->
+
+  </div><!-- /page-wrapper -->
+
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <p class="footer-copy">© 2026 Muhammad Rabiu · Built with HTML, CSS & JS</p>
+      <div class="footer-links">
+        <a href="https://github.com/Mataxuh" target="_blank" title="GitHub"><i class="fa-brands fa-github"></i></a>
+        <a href="https://www.linkedin.com/in/muhammad-rabiu-iot-my/" target="_blank" title="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+        <a href="https://www.instagram.com/mr_mataxuh" target="_blank" title="Instagram"><i class="fa-brands fa-instagram"></i></a>
+        <a href="https://x.com/mr_mataxuh" target="_blank" title="X"><i class="fa-brands fa-x-twitter"></i></a>
+        <a href="https://www.facebook.com/mr.mataxuh" target="_blank" title="Facebook"><i class="fa-brands fa-facebook"></i></a>
+        <a href="mailto:muhammadrabiumtz@gmail.com" title="Email"><i class="fa-solid fa-envelope"></i></a>
+      </div>
+    </div>
+  </footer>
+
+
+  <!-- Main JS (scroll progress, back to top, fade in, reveal, etc.) -->
+  <script src="js/main.js"></script>
+
+  <!-- ==========================================================
+       TYPING ANIMATION
+       Add or remove job titles from the 'titles' array below.
+       ========================================================== -->
+  <script>
+    const titles = [
+      'IT Support & IoT Developer',
+      'Web & AI Applications',
+      'Android Developer',
+      'Team Leader',
+      'Fast Learner'
+    ];
+
+    let titleIndex = 0;
+    let charIndex  = 0;
+    let isDeleting = false;
+    const el = document.getElementById('typingText');
+
+    function type() {
+      const current = titles[titleIndex];
+
+      if (isDeleting) {
+        el.textContent = current.substring(0, charIndex - 1);
+        charIndex--;
+      } else {
+        el.textContent = current.substring(0, charIndex + 1);
+        charIndex++;
+      }
+
+      let speed = isDeleting ? 50 : 80;
+
+      if (!isDeleting && charIndex === current.length) {
+        speed = 2000;           // Pause before deleting
+        isDeleting = true;
+      } else if (isDeleting && charIndex === 0) {
+        isDeleting  = false;
+        titleIndex  = (titleIndex + 1) % titles.length;
+        speed = 300;            // Brief pause before next word
+      }
+
+      setTimeout(type, speed);
+    }
+
+    // Start the animation. If the splash screen is showing, wait until it has gone,
+    // so the first title is typed in front of the visitor and not behind the splash.
+    let typingStarted = false;
+    function startTyping() {
+      if (typingStarted) return;
+      typingStarted = true;
+      type();
+    }
+    if (window.splashActive) {
+      document.addEventListener('splashdone', startTyping, { once: true });
+      setTimeout(startTyping, 2600);   // safety net: never leave the title empty
+    } else {
+      startTyping();
+    }
+  </script>
+
+  <!-- VanillaTilt on project cards -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.VanillaTilt) VanillaTilt.init(document.querySelectorAll('.project-card'), {
+        max        : 3,
+        speed      : 400,
+        glare      : false,
+        'max-glare': 0.04
+      });
+    });
+  </script>
+
+  <!-- ==========================================================
+       IOT PARTICLE NETWORK BACKGROUND (Three.js)
+       Subtle animated particle mesh in the hero section.
+       Represents IoT nodes and connections.
+
+       To adjust the effect:
+         - particleCount : number of floating nodes (default 80)
+         - canvas opacity: set in CSS (#particle-canvas { opacity: 0.15 })
+         - connectionDist: max distance to draw a line between nodes
+         - nodeColor / lineColor: hex color strings
+
+       Respects prefers-reduced-motion — disabled for users who have
+       motion sensitivity turned on in their OS settings.
+       ========================================================== -->
+  <script>
+    // Only run if user has not requested reduced motion
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    window.addEventListener('load', function() {
+    if (!prefersReducedMotion && typeof THREE !== 'undefined') {
+
+      const canvas  = document.getElementById('particle-canvas');
+      const hero    = document.querySelector('.hero');
+      const W       = hero.offsetWidth;
+      const H       = hero.offsetHeight;
+
+      // --- Scene setup ---
+      const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+      renderer.setSize(W, H);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+      const scene  = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(60, W / H, 0.1, 1000);
+      camera.position.z = 300;
+
+      // --- Configuration ---
+      const particleCount  = 80;     // Number of IoT nodes
+      const connectionDist = 120;    // Distance threshold to draw a line
+
+      // const nodeColor      = 0x2563eb; // Blue nodes
+      // const lineColor      = 0x3b82f6; // Lighter blue lines
+
+      const themeCss       = getComputedStyle(document.documentElement);
+      const nodeColor      = new THREE.Color(themeCss.getPropertyValue('--particle-node').trim() || '#2563eb');
+      const lineColor      = new THREE.Color(themeCss.getPropertyValue('--particle-line').trim() || '#3b82f6');
+
+      const spread         = 400;    // How spread out the nodes are
+
+      // --- Create particles (IoT nodes) ---
+      const particles = [];
+      const nodeMat   = new THREE.MeshBasicMaterial({ color: nodeColor });
+
+      for (let i = 0; i < particleCount; i++) {
+        const geo  = new THREE.SphereGeometry(1.2, 6, 6);
+        const mesh = new THREE.Mesh(geo, nodeMat);
+
+        // Random starting positions
+        mesh.position.set(
+          (Math.random() - 0.5) * spread,
+          (Math.random() - 0.5) * (spread * 0.6),
+          (Math.random() - 0.5) * 150
+        );
+
+        // Random slow drift velocity
+        mesh.userData.velocity = new THREE.Vector3(
+          (Math.random() - 0.5) * 0.15,
+          (Math.random() - 0.5) * 0.15,
+          (Math.random() - 0.5) * 0.05
+        );
+
+        scene.add(mesh);
+        particles.push(mesh);
+      }
+
+      // --- Connection lines between nearby nodes ---
+      const lineMat = new THREE.LineBasicMaterial({
+        color      : lineColor,
+        transparent: true,
+        opacity    : 0.3
+      });
+
+      // Update particle colours when the theme is switched
+      document.addEventListener('themechange', () => {
+        const c = getComputedStyle(document.documentElement);
+        nodeMat.color.set(c.getPropertyValue('--particle-node').trim() || '#2563eb');
+        lineMat.color.set(c.getPropertyValue('--particle-line').trim() || '#3b82f6');
+      });
+
+      let linesMesh = null; // Will be rebuilt each frame
+
+      // --- Mouse interaction ---
+      // Nodes near the cursor gently drift toward it
+      const mouse = new THREE.Vector2(9999, 9999); // Start off-screen
+
+      hero.addEventListener('mousemove', (e) => {
+        const rect = hero.getBoundingClientRect();
+        // Convert mouse position to Three.js scene coordinates
+        mouse.x = ((e.clientX - rect.left) / W - 0.5) * spread;
+        mouse.y = -((e.clientY - rect.top)  / H - 0.5) * (spread * 0.6);
+      });
+
+      hero.addEventListener('mouseleave', () => {
+        mouse.set(9999, 9999); // Reset when mouse leaves
+      });
+
+      // --- Handle window resize ---
+      window.addEventListener('resize', () => {
+        const newW = hero.offsetWidth;
+        const newH = hero.offsetHeight;
+        renderer.setSize(newW, newH);
+        camera.aspect = newW / newH;
+        camera.updateProjectionMatrix();
+      });
+
+      // --- Animation loop ---
+      function animate() {
+        requestAnimationFrame(animate);
+
+        // Move each particle
+        particles.forEach(p => {
+          p.position.add(p.userData.velocity);
+
+          // Mouse attraction — particles within range drift toward cursor
+          const dx = mouse.x - p.position.x;
+          const dy = mouse.y - p.position.y;
+          const dist = Math.sqrt(dx * dx + dy * dy);
+
+          if (dist < 100) {
+            p.position.x += dx * 0.003;
+            p.position.y += dy * 0.003;
+          }
+
+          // Boundary bounce — keep particles within the spread area
+          if (Math.abs(p.position.x) > spread / 2) p.userData.velocity.x *= -1;
+          if (Math.abs(p.position.y) > (spread * 0.6) / 2) p.userData.velocity.y *= -1;
+        });
+
+        // Rebuild connection lines each frame
+        if (linesMesh) {
+          scene.remove(linesMesh);
+          linesMesh.geometry.dispose();
+        }
+
+        const linePositions = [];
+
+        for (let i = 0; i < particles.length; i++) {
+          for (let j = i + 1; j < particles.length; j++) {
+            const d = particles[i].position.distanceTo(particles[j].position);
+            if (d < connectionDist) {
+              linePositions.push(
+                particles[i].position.x, particles[i].position.y, particles[i].position.z,
+                particles[j].position.x, particles[j].position.y, particles[j].position.z
+              );
+            }
+          }
+        }
+
+        if (linePositions.length > 0) {
+          const lineGeo = new THREE.BufferGeometry();
+          lineGeo.setAttribute('position', new THREE.Float32BufferAttribute(linePositions, 3));
+          linesMesh = new THREE.LineSegments(lineGeo, lineMat);
+          scene.add(linesMesh);
+        }
+
+        renderer.render(scene, camera);
+      }
+
+      animate(); // Start the render loop
+
+    } // end if (!prefersReducedMotion)
+    }); // end window.onload
+  </script>
+
+</body>
+</html>

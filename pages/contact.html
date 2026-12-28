@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="theme-color" content="#EBEEF1"/>
+  <meta name="description" content="Contact Muhammad Rabiu - Open to internships and collaborations"/>
+  <title>Contact | Muhammad Rabiu</title>
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg"/>
+
+  <link rel="preload" href="../vendor/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin/>
+  <link rel="stylesheet" href="../vendor/fonts/fonts.css"/>
+  <link rel="stylesheet" href="../vendor/fontawesome/css/all.min.css"/>
+  <link rel="stylesheet" href="../css/style.css"/>
+  <link rel="stylesheet" href="../css/theme-light.css"/>
+  <script src="../vendor/vanilla-tilt/vanilla-tilt.min.js" defer></script>
+</head>
+<body>
+
+  <!-- NAVIGATION -->
+  <nav>
+    <a href="../index.html" class="nav-logo-mark" style="text-decoration:none;">
+      <span style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:17px;color:#fff;letter-spacing:-0.5px;">MR<span style="color:var(--accent-lt);">.</span></span>
+      <span style="width:1px;height:16px;background:rgba(37,99,235,0.5);margin:0 10px;display:inline-block;border-radius:1px;"></span>
+      <span style="font-family:'Space Grotesk',sans-serif;font-weight:400;font-size:14px;color:var(--accent-lt);letter-spacing:2px;text-transform:uppercase;opacity:0.9;">Mataxuh</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="skills.html">Skills</a></li>
+      <li><a href="projects.html">Projects</a></li>
+      <li><a href="experience.html">Experience</a></li>
+      <li><a href="contact.html" class="nav-cta">Contact Me</a></li>
+    </ul>
+    <button class="nav-hamburger" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <div class="page-wrapper">
+    <section>
+      <div class="section-inner">
+
+        <span class="section-tag">Get In Touch</span>
+        <h1 class="section-title">Let's Talk</h1>
+        <p class="section-sub">Open to internships, collaborations, or just a conversation about tech. Reach out - I respond fast.</p>
+
+        <!-- Two-column layout: contact cards on left, form on right -->
+        <div class="contact-grid">
+
+
+          <!-- =========================================================
+               CONTACT CARDS COLUMN
+               To update any detail, just edit the .contact-value text.
+               The email card opens Gmail/Outlook via mailto on click.
+               The Copy button copies the address to clipboard separately.
+               ========================================================= -->
+          <div class="contact-info">
+
+            <!-- Email — clicking the card opens Gmail/Outlook via mailto -->
+            <!-- The "Copy" button copies the address without opening mail -->
+            <a href="mailto:muhammadrabiumtz@gmail.com" class="contact-card" style="text-decoration:none;">
+              <div class="contact-icon"><i class="fa-solid fa-envelope"></i></div>
+              <div style="flex:1;">
+                <div class="contact-label">Email</div>
+                <div class="contact-value">muhammadrabiumtz@gmail.com</div>
+              </div>
+              <!-- Copy button — JS in main.js handles the clipboard logic -->
+              <button class="copy-email-btn" title="Copy email address">
+                <i class="fa-solid fa-copy"></i> Copy
+              </button>
+            </a>
+
+            <!-- CV Download -->
+            <a href="../assets/Muhammad_Rabiu_Academic_CV.pdf" download class="contact-card" style="text-decoration:none;border-color:rgba(16,185,129,0.25);">
+              <div class="contact-icon" style="background:rgba(16,185,129,0.1);">
+                <i class="fa-solid fa-file-arrow-down" style="color:#10b981;"></i>
+              </div>
+              <div>
+                <div class="contact-label">Resume</div>
+                <div class="contact-value">Download My CV (PDF)</div>
+              </div>
+            </a>
+
+            <!-- Location -->
+            <div class="contact-card">
+              <div class="contact-icon"><i class="fa-solid fa-location-dot"></i></div>
+              <div>
+                <div class="contact-label">Location</div>
+                <div class="contact-value">Perlis, Malaysia</div>
+              </div>
+            </div>
+
+            <!-- LinkedIn -->
+            <a href="https://www.linkedin.com/in/muhammad-rabiu-iot-my/" target="_blank" class="contact-card" style="text-decoration:none;">
+              <div class="contact-icon"><i class="fa-brands fa-linkedin"></i></div>
+              <div>
+                <div class="contact-label">LinkedIn</div>
+                <div class="contact-value">Muhammad Rabiu</div>
+              </div>
+            </a>
+
+            <!-- GitHub -->
+            <a href="https://github.com/Mataxuh" target="_blank" class="contact-card" style="text-decoration:none;">
+              <div class="contact-icon"><i class="fa-brands fa-github"></i></div>
+              <div>
+                <div class="contact-label">GitHub</div>
+                <div class="contact-value">github.com/mataxuh</div>
+              </div>
+            </a>
+
+            <!-- Startup -->
+            <a href="https://apexitgroup.lovable.app" target="_blank" class="contact-card" style="text-decoration:none;">
+              <div class="contact-icon"><i class="fa-solid fa-rocket"></i></div>
+              <div>
+                <div class="contact-label">Startup</div>
+                <div class="contact-value">ApexITGroup</div>
+              </div>
+            </a>
+
+          </div><!-- /contact-info -->
+
+
+          <!-- =========================================================
+               CONTACT FORM
+               Connected to Formspree (https://formspree.io/f/mvkgqvnd).
+               After submission, Formspree emails Muhammad and redirects
+               back here with ?sent=true — the toast in main.js handles
+               the success message display.
+
+               To update the redirect URL after deploying to Vercel,
+               change the _next hidden field value to your Vercel domain.
+               ========================================================= -->
+          <div class="contact-form">
+            <h3 style="font-size:18px;font-weight:600;margin-bottom:6px;font-family:'Space Grotesk',sans-serif;">
+              Send a Message
+            </h3>
+            <p style="font-size:13px;color:var(--text-soft);margin-bottom:24px;">
+              I'll receive your message directly in my inbox.
+            </p>
+
+            <form action="https://formspree.io/f/mvkgqvnd" method="POST">
+
+              <!-- Hidden fields for Formspree configuration -->
+              <!-- Update _next to your live Vercel URL after deployment -->
+              <input type="hidden" name="_next" value="https://YOUR-VERCEL-URL/pages/contact.html?sent=true"/>
+              <input type="hidden" name="_subject" value="New message from your portfolio"/>
+              <!-- Spam trap: real visitors never see or fill this field -->
+              <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;"/>
+
+              <!-- Name field -->
+              <div class="form-group">
+                <label for="name">
+                  <i class="fa-solid fa-user" style="margin-right:6px;font-size:11px;color:var(--accent-lt);"></i>
+                  Your Name
+                </label>
+                <input type="text" id="name" name="name"
+                       placeholder="e.g. Muhammad bin Mataxuh" required/>
+              </div>
+
+              <!-- Email field -->
+              <div class="form-group">
+                <label for="email">
+                  <i class="fa-solid fa-envelope" style="margin-right:6px;font-size:11px;color:var(--accent-lt);"></i>
+                  Email Address
+                </label>
+                <input type="email" id="email" name="email"
+                       placeholder="your@email.com" required/>
+              </div>
+
+              <!-- Subject field -->
+              <div class="form-group">
+                <label for="subject">
+                  <i class="fa-solid fa-tag" style="margin-right:6px;font-size:11px;color:var(--accent-lt);"></i>
+                  Subject
+                </label>
+                <input type="text" id="subject" name="subject"
+                       placeholder="Internship opportunity / Collaboration / Other" required/>
+              </div>
+
+              <!-- Message field -->
+              <div class="form-group">
+                <label for="message">
+                  <i class="fa-solid fa-message" style="margin-right:6px;font-size:11px;color:var(--accent-lt);"></i>
+                  Message
+                </label>
+                <textarea id="message" name="message"
+                          placeholder="Tell me what you have in mind..." required></textarea>
+              </div>
+
+              <!-- Submit button -->
+              <button type="submit" class="form-submit">
+                <i class="fa-solid fa-paper-plane"></i> Send Message
+              </button>
+
+            </form>
+          </div><!-- /contact-form -->
+
+        </div><!-- /contact-grid -->
+      </div><!-- /section-inner -->
+    </section>
+  </div><!-- /page-wrapper -->
+
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <p class="footer-copy">© 2026 Muhammad Rabiu · Built with HTML, CSS & JS</p>
+      <div class="footer-links">
+        <a href="https://github.com/mataxuh" target="_blank" title="GitHub"><i class="fa-brands fa-github"></i></a>
+        <a href="https://www.linkedin.com/in/muhammad-rabiu-iot-my/" target="_blank" title="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+        <a href="https://www.instagram.com/mr_mataxuh" target="_blank" title="Instagram"><i class="fa-brands fa-instagram"></i></a>
+        <a href="https://x.com/mr_mataxuh" target="_blank" title="X"><i class="fa-brands fa-x-twitter"></i></a>
+        <a href="https://www.facebook.com/mr.mataxuh" target="_blank" title="Facebook"><i class="fa-brands fa-facebook"></i></a>
+        <a href="mailto:muhammadrabiumtz@gmail.com" title="Email"><i class="fa-solid fa-envelope"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+  <script>
+    if (window.VanillaTilt) VanillaTilt.init(document.querySelectorAll('.contact-card'), {
+      max: 3, speed: 400, glare: false, 'max-glare': 0.04
+    });
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="theme-color" content="#EBEEF1"/>
+  <meta name="description" content="Technical skills of Muhammad Rabiu - IT Support, IoT, Web Development"/>
+  <title>Skills | Muhammad Rabiu</title>
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg"/>
+
+  <link rel="preload" href="../vendor/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin/>
+  <link rel="stylesheet" href="../vendor/fonts/fonts.css"/>
+  <link rel="stylesheet" href="../vendor/fontawesome/css/all.min.css"/>
+  <link rel="stylesheet" href="../css/style.css"/>
+  <link rel="stylesheet" href="../css/theme-light.css"/>
+  <script src="../vendor/vanilla-tilt/vanilla-tilt.min.js" defer></script>
+  <style>
+    /* Skills page only */
+
+    /* Role filter: plain text tabs with an underline, not pills */
+    .skill-filter {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 28px;
+      margin: 0 0 36px;
+      border-bottom: 1px solid var(--border);
+    }
+    .skill-filter button {
+      font-family: var(--font);
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-soft);
+      background: none;
+      border: 0;
+      border-bottom: 2px solid transparent;
+      padding: 10px 0;
+      margin-bottom: -1px;
+      cursor: pointer;
+      transition: color 0.2s, border-color 0.2s;
+    }
+    .skill-filter button:hover { color: var(--text); }
+    .skill-filter button[aria-pressed="true"] {
+      color: var(--text);
+      border-bottom-color: var(--accent-lt);
+    }
+
+    .skill-card[hidden] { display: none; }
+
+    /* The target role under each card title */
+    .skill-card-role {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--accent-lt);
+      margin: -8px 0 16px;
+    }
+
+    /* Skill tags: small neutral labels instead of tinted pills */
+    .skill-tag {
+      border-radius: 6px;
+      background: var(--surface-weak);
+      border: 1px solid var(--border);
+      color: var(--text-mid);
+    }
+    .skill-tag:hover {
+      border-color: var(--accent-lt);
+      color: var(--text);
+      background: var(--surface-weak);
+      box-shadow: none;
+    }
+    .skill-tag.ai {
+      border-style: dashed;
+      color: var(--text-soft);
+      background: transparent;
+    }
+
+    .skill-tags + .skill-tags { margin-top: 10px; }
+
+    .skill-tags-label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--text-soft);
+      margin: 18px 0 10px;
+    }
+
+    .skill-card-note {
+      font-size: 12px;
+      color: var(--text-soft);
+      margin-top: 14px;
+      font-style: italic;
+      line-height: 1.6;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVIGATION -->
+  <nav>
+    <a href="../index.html" class="nav-logo-mark" style="text-decoration:none;">
+      <span style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:17px;color:#fff;letter-spacing:-0.5px;">MR<span style="color:var(--accent-lt);">.</span></span>
+      <span style="width:1px;height:16px;background:rgba(37,99,235,0.5);margin:0 10px;display:inline-block;border-radius:1px;"></span>
+      <span style="font-family:'Space Grotesk',sans-serif;font-weight:400;font-size:14px;color:var(--accent-lt);letter-spacing:2px;text-transform:uppercase;opacity:0.9;">Mataxuh</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="skills.html">Skills</a></li>
+      <li><a href="projects.html">Projects</a></li>
+      <li><a href="experience.html">Experience</a></li>
+      <li><a href="contact.html" class="nav-cta">Contact Me</a></li>
+    </ul>
+    <button class="nav-hamburger" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <div class="page-wrapper">
+    <section class="skills-bg">
+      <div class="section-inner">
+
+        <span class="section-tag">Technical Skills</span>
+        <h1 class="section-title">What I Work With</h1>
+        <p class="section-sub">
+          A mix of hands-on IT skills, IoT hardware experience, and development
+          tools - built through real projects, not just coursework.
+        </p>
+
+        <!-- =========================================================
+             ROLE FILTER
+             Each card below has data-roles="..." listing the roles it
+             belongs to (support, iot, dev, cloud, all). Cards marked "all"
+             always show. Without JavaScript every card is visible.
+             ========================================================= -->
+        <div class="skill-filter" role="group" aria-label="Show skills for a role">
+          <button type="button" data-role="all" aria-pressed="true">All skills</button>
+          <button type="button" data-role="support" aria-pressed="false">IT Support</button>
+          <button type="button" data-role="iot" aria-pressed="false">IoT</button>
+          <button type="button" data-role="dev" aria-pressed="false">Development</button>
+          <button type="button" data-role="cloud" aria-pressed="false">Cloud &amp; AI</button>
+        </div>
+
+        <!-- =========================================================
+             SKILLS GRID
+             Each .skill-card is one category, with the target role under
+             the title. To add a tag, add <span class="skill-tag">Name</span>
+             inside .skill-tags. Use class="skill-tag ai" for AI tools.
+             To add a card, copy any block and set data-roles.
+             ========================================================= -->
+        <div class="skills-grid">
+
+          <div class="skill-card" data-roles="support"
+               data-tilt data-tilt-max="3"
+               data-tilt-speed="400">
+            <div class="skill-card-icon"><i class="fa-solid fa-headset"></i></div>
+            <div class="skill-card-title">IT Support &amp; Administration</div>
+            <div class="skill-card-role">IT Support · Helpdesk · Administration</div>
+            <div class="skill-tags">
+              <span class="skill-tag">Hardware Repair</span>
+              <span class="skill-tag">Hardware &amp; Software Troubleshooting</span>
+              <span class="skill-tag">Windows 10/11 Deployment</span>
+              <span class="skill-tag">Active Directory</span>
+              <span class="skill-tag">Group Policy</span>
+              <span class="skill-tag">Office 365</span>
+              <span class="skill-tag">MS Teams</span>
+              <span class="skill-tag">ServiceNow</span>
+              <span class="skill-tag">Jira</span>
+              <span class="skill-tag">ServiceDesk Plus</span>
+            </div>
+          </div>
+
+          <div class="skill-card" data-roles="support"
+               data-tilt data-tilt-max="3"
+               data-tilt-speed="400">
+            <div class="skill-card-icon"><i class="fa-solid fa-server"></i></div>
+            <div class="skill-card-title">Systems &amp; Virtualisation</div>
+            <div class="skill-card-role">Systems Administration</div>
+            <div class="skill-tags">
+              <span class="skill-tag">Windows Server 2019/2022</span>
+              <span class="skill-tag">Windows 10/11</span>
+              <span class="skill-tag">Linux (Basics)</span>
+              <span class="skill-tag">VMware</span>
+              <span class="skill-tag">VirtualBox</span>
+              <span class="skill-tag">Hyper-V</span>
+              <span class="skill-tag">Sandbox</span>
+            </div>
+          </div>
+
+          <div class="skill-card" data-roles="support iot"
+               data-tilt data-tilt-max="3"
+               data-tilt-speed="400">
+            <div class="skill-card-icon"><i class="fa-solid fa-network-wired"></i></div>
+            <div class="skill-card-title">Networking</div>
+            <div class="skill-card-role">IT Support · Network Basics</div>
+            <div class="skill-tags">
+              <span class="skill-tag">Packet Tracer</span>
+              <span class="skill-tag">TCP/IP</span>
+              <span class="skill-tag">DHCP</span>
+              <span class="skill-tag">DNS</span>
+              <span class="skill-tag">LAN/WAN</span>
+              <span class="skill-tag">Wi-Fi</span>
+            </div>
+          </div>
+
+          <div class="skill-card" data-roles="iot"
+               data-tilt data-tilt-max="3"
+               data-tilt-speed="400">
+            <div class="skill-card-icon"><i class="fa-solid fa-microchip"></i></div>
+            <div class="skill-card-title">IoT &amp; Hardware</div>
+            <div class="skill-card-role">IoT Developer · Embedded Systems</div>
+            <div class="skill-tags">
+              <span class="skill-tag">ESP32</span>
+              <span class="skill-tag">Arduino Uno</span>
+              <span class="skill-tag">Arduino IDE</span>
+              <span class="skill-tag">Embedded Programming</span>
+              <span class="skill-tag">Blynk/ThingSpeak</span>
+              <span class="skill-tag">Sensor Calibration</span>
+              <span class="skill-tag">Wokwi &amp; Simulations</span>
+            </div>
+          </div>
+
+          <div class="skill-card" data-roles="dev"
+               data-tilt data-tilt-max="3"
+               data-tilt-speed="400">
+            <div class="skill-card-icon"><i class="fa-solid fa-code"></i></div>
+            <div class="skill-card-title">Programming &amp; Databases (Intermediate)</div>
+            <div class="skill-card-role">Software Development</div>
+            <div class="skill-tags">
+              <span class="skill-tag">Java</span>
+              <span class="skill-tag">Python</span>
+              <span class="skill-tag">SQL</span>
+              <span class="skill-tag">SQLite</span>
+              <span class="skill-tag">phpMyAdmin</span>
+              <span class="skill-tag">HTML5</span>
+              <span class="skill-tag">CSS3</span>
+            </div>
+          </div>
+
+          <div class="skill-card" data-roles="dev"
+               data-tilt data-tilt-max="3"
+               data-tilt-speed="400">
+            <div class="skill-card-icon"><i class="fa-solid fa-laptop-code"></i></div>
+            <div class="skill-card-title">Web, Mobile &amp; Backend (AI-Assisted)</div>
+            <div class="skill-card-role">Web · Mobile · Backend</div>
+            <div class="skill-tags">
+              <span class="skill-tag">JavaScript</span>
+              <span class="skill-tag">React.js</span>
+              <span class="skill-tag">Vite</span>
+              <span class="skill-tag">Tailwind CSS</span>
+              <span class="skill-tag">Node.js</span>
+              <span class="skill-tag">Express</span>
+              <span class="skill-tag">FastAPI</span>
+              <span class="skill-tag">Streamlit</span>
+              <span class="skill-tag">Nodemailer</span>
+              <span class="skill-tag">Kotlin</span>
+              <span class="skill-tag">Android Studio</span>
+            </div>
+            <p class="skill-card-note">
+              Built with Claude &amp; Codex - planning, direction &amp; delivery handled by me
+            </p>
+          </div>
+
+          <div class="skill-card" data-roles="cloud dev"
+               data-tilt data-tilt-max="3"
+               data-tilt-speed="400">
+            <div class="skill-card-icon"><i class="fa-solid fa-cloud"></i></div>
+            <div class="skill-card-title">Cloud &amp; AI</div>
+            <div class="skill-card-role">Cloud · AI Agents · AI Tools</div>
+            <div class="skill-tags">
+              <span class="skill-tag">Google Cloud Run</span>
+              <span class="skill-tag">Google ADK</span>
+              <span class="skill-tag">BigQuery MCP</span>
+              <span class="skill-tag">RAG</span>
+              <span class="skill-tag">AI Agents</span>
+            </div>
+            <div class="skill-tags">
+              <span class="skill-tag ai">Claude Code</span>
+              <span class="skill-tag ai">Codex</span>
+              <span class="skill-tag ai">GitHub Copilot</span>
+              <span class="skill-tag ai">Antigravity</span>
+              <span class="skill-tag ai">Lovable AI</span>
+              <span class="skill-tag ai">Prompt Engineering (learning)</span>
+            </div>
+          </div>
+
+          <div class="skill-card" data-roles="dev cloud"
+               data-tilt data-tilt-max="3"
+               data-tilt-speed="400">
+            <div class="skill-card-icon"><i class="fa-solid fa-rocket"></i></div>
+            <div class="skill-card-title">Dev Tools &amp; Deployment</div>
+            <div class="skill-card-role">Version Control · Deployment</div>
+            <div class="skill-tags">
+              <span class="skill-tag">Git</span>
+              <span class="skill-tag">GitHub</span>
+              <span class="skill-tag">VS Code</span>
+              <span class="skill-tag">Vercel</span>
+              <span class="skill-tag">Render</span>
+              <span class="skill-tag">GitHub Pages</span>
+            </div>
+          </div>
+
+          <div class="skill-card" data-roles="all"
+               data-tilt data-tilt-max="3"
+               data-tilt-speed="400">
+            <div class="skill-card-icon"><i class="fa-solid fa-handshake"></i></div>
+            <div class="skill-card-title">Professional Skills &amp; Languages</div>
+            <div class="skill-card-role">Every role</div>
+            <div class="skill-tags">
+              <span class="skill-tag">Technical Documentation</span>
+              <span class="skill-tag">Leadership</span>
+              <span class="skill-tag">Team Collaboration</span>
+              <span class="skill-tag">Problem-solving</span>
+              <span class="skill-tag">Event Coordination</span>
+              <span class="skill-tag">Facilitation</span>
+              <span class="skill-tag">Stakeholder Liaison</span>
+              <span class="skill-tag">Cross-cultural Communication</span>
+              <span class="skill-tag">Social Media Marketing</span>
+            </div>
+            <div class="skill-tags-label">Languages</div>
+            <div class="skill-tags">
+              <span class="skill-tag">English (Working proficiency)</span>
+              <span class="skill-tag">Bahasa Melayu (Conversational)</span>
+              <span class="skill-tag">Arabic (Conversational)</span>
+              <span class="skill-tag">Hausa (Native)</span>
+            </div>
+          </div>
+
+        </div><!-- /skills-grid -->
+      </div><!-- /section-inner -->
+    </section>
+  </div><!-- /page-wrapper -->
+
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <p class="footer-copy">© 2026 Muhammad Rabiu · Built with HTML, CSS & JS</p>
+      <div class="footer-links">
+        <a href="https://github.com/mataxuh" target="_blank" title="GitHub"><i class="fa-brands fa-github"></i></a>
+        <a href="https://www.linkedin.com/in/muhammad-rabiu-iot-my/" target="_blank" title="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+        <a href="https://www.instagram.com/mr_mataxuh" target="_blank" title="Instagram"><i class="fa-brands fa-instagram"></i></a>
+        <a href="https://x.com/mr_mataxuh" target="_blank" title="X"><i class="fa-brands fa-x-twitter"></i></a>
+        <a href="https://www.facebook.com/mr.mataxuh" target="_blank" title="Facebook"><i class="fa-brands fa-facebook"></i></a>
+        <a href="mailto:muhammadrabiumtz@gmail.com" title="Email"><i class="fa-solid fa-envelope"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+
+  <!-- Role filter -->
+  <script>
+    (function () {
+      const buttons = document.querySelectorAll('.skill-filter button');
+      const cards   = document.querySelectorAll('.skill-card');
+
+      buttons.forEach(button => {
+        button.addEventListener('click', () => {
+          const role = button.dataset.role;
+
+          buttons.forEach(b => b.setAttribute('aria-pressed', b === button ? 'true' : 'false'));
+
+          cards.forEach(card => {
+            const roles = (card.dataset.roles || '').split(' ');
+            card.hidden = !(role === 'all' || roles.includes(role) || roles.includes('all'));
+          });
+        });
+      });
+    })();
+  </script>
+
+  <!-- VanillaTilt is initialised via data attributes on each card above -->
+
+</body>
+</html>

@@ -1,0 +1,65 @@
+/* =============================================================================
+   THEME DARK - deep teal-black background, muted teal accent
+   Do not link this file in your pages. theme-light.css imports it, and it only
+   applies when the nav toggle sets data-theme="dark" on <html>.
+   ============================================================================= */
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* Backgrounds */
+  --bg:             #071418;
+  --bg-card:        #0C1D23;
+  --bg-nav:         rgba(7, 20, 24, 0.98);
+
+  /* Text */
+  --text:           #EAF4F3;
+  --text-mid:       #9FB8B6;
+  --text-soft:      #7F9A98;
+
+  /* Accent (teal) */
+  --accent:         #0F766E;
+  --accent-hover:   #0D9488;
+  --accent-lt:      #2DD4BF;
+  --accent-rgb:     20, 184, 166;
+
+  /* Borders and tags */
+  --border:         #17333B;
+  --tag-bg:         rgba(20, 184, 166, 0.12);
+  --tag-text:       #5EEAD4;
+
+  /* Status colours */
+  --success:        #34D399;
+  --success-rgb:    52, 211, 153;
+  --danger:         #F87171;
+  --warning:        #FBBF24;
+  --warning-rgb:    251, 191, 36;
+  --sim:            #94A3B8;
+  --sim-rgb:        148, 163, 184;
+
+  /* Icons, surfaces and shadows */
+  --icon:           #E6F4F2;
+  --surface-weak:   rgba(255, 255, 255, 0.04);
+  --surface-faint:  rgba(255, 255, 255, 0.015);
+  --shadow:         0 4px 24px rgba(0, 0, 0, 0.4);
+  --card-shadow:    none;
+
+  /* Hero */
+  --photo-border:   rgba(20, 184, 166, 0.3);
+  --photo-shadow:   0 0 0 1px rgba(20, 184, 166, 0.1), 0 24px 48px rgba(0, 0, 0, 0.5), 0 0 60px rgba(20, 184, 166, 0.12);
+  --glow-alpha:     0.12;
+  --glow-alpha-2:   0.06;
+
+  /* Three.js particle background (read by the script in index.html) */
+  --particle-node:    #2DD4BF;
+  --particle-line:    #14B8A6;
+  --particle-opacity: 0.22;
+  --pattern-opacity:  0.03;
+  --nav-shadow:      0 4px 18px rgba(0, 0, 0, 0.45);
+
+  /* Footer: solid and darker than the page, in both themes */
+  --footer-bg:      #040C0F;
+  --footer-border:  #14282E;
+  --footer-text:    #8FA9A8;
+  --footer-hover:   #EAF4F3;
+}

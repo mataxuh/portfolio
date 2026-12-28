@@ -1,0 +1,630 @@
+/* =============================================================================
+   THEME COMMON - shared overrides for theme-light.css and theme-dark.css
+   Loaded automatically by each theme file through @import.
+   It replaces the colours that are hard-coded in style.css and index.html
+   so that everything follows the theme variables instead.
+   Do not link this file directly in your HTML pages.
+   ============================================================================= */
+
+
+/* Base */
+body {
+  background: var(--bg);
+  color: var(--text);
+}
+
+
+/* Soft shadow on cards (light theme uses it, dark theme sets it to none) */
+.project-card,
+.skill-card,
+.highlight-card,
+.contact-card,
+.contact-form,
+.hero-stat {
+  box-shadow: var(--card-shadow);
+}
+
+
+/* =============================================================================
+   Buttons and nav CTA
+   ============================================================================= */
+
+.btn-primary:hover {
+  background: var(--accent-hover);
+  box-shadow: 0 8px 24px rgba(var(--accent-rgb), 0.3);
+}
+
+.nav-cta:hover {
+  background: var(--accent-hover) !important;
+}
+
+.form-submit:hover {
+  background: var(--accent-hover);
+}
+
+/* CV download button (inline green style on index.html) */
+.hero-actions .btn-outline[download] {
+  border-color: rgba(var(--accent-rgb), 0.5) !important;
+  color: var(--accent-lt) !important;
+}
+
+.btn-outline[download]:hover {
+  background: rgba(var(--accent-rgb), 0.1);
+  border-color: var(--accent-lt) !important;
+}
+
+
+/* =============================================================================
+   Nav logo (inline styles on every page)
+   ============================================================================= */
+
+.nav-logo-mark > span:first-child {
+  color: var(--text) !important;
+}
+
+.nav-logo-mark > span:nth-child(2) {
+  background: rgba(var(--accent-rgb), 0.5) !important;
+}
+
+
+/* =============================================================================
+   Icons that were forced to white
+   ============================================================================= */
+
+.highlight-icon,
+.skill-card-icon,
+.project-icon,
+.contact-icon {
+  color: var(--icon);
+}
+
+
+/* =============================================================================
+   Hover glows, tags and borders that used the old blue
+   ============================================================================= */
+
+.highlight-card:hover {
+  box-shadow: var(--card-shadow, none);
+}
+
+.project-card:hover {
+  box-shadow: var(--card-shadow, none);
+}
+
+.hero-stat:hover {
+  box-shadow: var(--card-shadow, none);
+}
+
+.skill-tag {
+  border-color: rgba(var(--accent-rgb), 0.2);
+}
+
+.skill-tag:hover {
+  box-shadow: 0 4px 12px rgba(var(--accent-rgb), 0.3);
+  background: rgba(var(--accent-rgb), 0.2);
+}
+
+.screenshot-slot:hover {
+  background: rgba(var(--accent-rgb), 0.05);
+}
+
+.hero-social-pill:hover {
+  background: rgba(var(--accent-rgb), 0.08);
+}
+
+.timeline-dot {
+  box-shadow: 0 0 0 3px rgba(var(--accent-rgb), 0.3);
+}
+
+
+/* =============================================================================
+   Subtle white overlays that disappear on a light background
+   ============================================================================= */
+
+.skills-bg,
+.exp-bg {
+  background: var(--surface-faint);
+}
+
+.project-date,
+.screenshot-slot,
+.stack-tag,
+.form-group input,
+.form-group textarea,
+.hero-social-pill {
+  background: var(--surface-weak);
+}
+
+
+/* =============================================================================
+   Status badges and the purple AI tag
+   ============================================================================= */
+
+.project-badge {
+  background: rgba(var(--success-rgb), 0.1);
+  color: var(--success);
+  border-color: rgba(var(--success-rgb), 0.25);
+}
+
+.project-badge.wip {
+  background: rgba(var(--warning-rgb), 0.1);
+  color: var(--warning);
+  border-color: rgba(var(--warning-rgb), 0.25);
+}
+
+.project-badge.sim {
+  background: rgba(var(--sim-rgb), 0.1);
+  color: var(--sim);
+  border-color: rgba(var(--sim-rgb), 0.25);
+}
+
+.skill-tag.ai {
+  background: rgba(var(--sim-rgb), 0.1);
+  color: var(--sim);
+  border-color: rgba(var(--sim-rgb), 0.25);
+}
+
+/* Green check marks written with inline styles inside project cards */
+.project-card [style*="#10b981"] {
+  color: var(--success) !important;
+}
+
+/* Tinted box inside the featured project card (inline style) */
+.project-card.featured [style*="rgba(37,99,235,0.05)"] {
+  background: rgba(var(--accent-rgb), 0.05) !important;
+}
+
+
+/* =============================================================================
+   Homepage hero (these override the <style> block in index.html,
+   so the theme link must come AFTER that block)
+   ============================================================================= */
+
+.hero-glow-1 {
+  background: radial-gradient(circle, rgba(var(--accent-rgb), var(--glow-alpha)) 0%, transparent 70%);
+}
+
+.hero-glow-2 {
+  background: radial-gradient(circle, rgba(var(--accent-rgb), var(--glow-alpha-2)) 0%, transparent 70%);
+}
+
+#particle-canvas {
+  opacity: var(--particle-opacity);
+}
+
+.hero-badge {
+  background: rgba(var(--success-rgb), 0.08);
+  border-color: rgba(var(--success-rgb), 0.3);
+  color: var(--success);
+}
+
+.hero-badge-dot {
+  background: var(--success);
+}
+
+.photo-card {
+  border: 1px solid var(--photo-border);
+  box-shadow: var(--photo-shadow);
+}
+
+.photo-card-badge {
+  background: rgba(var(--success-rgb), 0.15);
+  border-color: rgba(var(--success-rgb), 0.35);
+  color: var(--success);
+}
+
+.hero-stat:hover {
+  border-color: var(--accent);
+}
+
+/* The profile photo floats gently up and down (the "float" keyframes are in css/style.css) */
+.photo-card {
+  animation: float 4s ease-in-out infinite;
+}
+
+/* On a phone the stats strip overlaps the photo, so it floats together with it */
+@media (max-width: 680px) {
+  .hero-stats-row {
+    animation: float 4s ease-in-out infinite;
+  }
+}
+
+
+/* =============================================================================
+   Light / dark toggle button (created by js/main.js, sits at the end of the nav)
+   ============================================================================= */
+
+.theme-toggle-item {
+  list-style: none;
+  display: flex;
+  align-items: center;
+}
+
+#theme-toggle {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: var(--surface-weak);
+  color: var(--text-mid);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  transition: color 0.2s, border-color 0.2s, background 0.2s;
+}
+
+#theme-toggle:hover {
+  color: var(--accent-lt);
+  border-color: var(--accent-lt);
+}
+
+#theme-toggle:focus-visible {
+  outline: 2px solid var(--accent-lt);
+  outline-offset: 2px;
+}
+
+
+/* =============================================================================
+   Accessibility and robustness
+   ============================================================================= */
+
+/* Visible keyboard focus everywhere */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--accent-lt);
+  outline-offset: 2px;
+}
+
+/* Skip link (added by js/main.js), only visible when focused with the keyboard */
+.skip-link {
+  position: absolute;
+  left: 12px;
+  top: -60px;
+  z-index: 10000;
+  background: var(--accent);
+  color: #fff;
+  padding: 10px 18px;
+  border-radius: var(--radius);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.skip-link:focus {
+  top: 12px;
+  color: #fff;
+}
+
+/* Safety net: the page fades in with JavaScript. If the script ever fails,
+   show the page anyway after 2 seconds instead of leaving it blank. */
+body {
+  animation: body-reveal 0.01s 2s forwards;
+}
+
+@keyframes body-reveal {
+  to { opacity: 1; }
+}
+
+/* Respect the "reduce motion" setting of the visitor's device */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.page-wrapper:focus {
+  outline: none;
+}
+
+
+/* =============================================================================
+   SPLASH SCREEN (created by js/main.js on the homepage, once per session)
+   ============================================================================= */
+
+#splash {
+  position: fixed;
+  inset: 0;
+  z-index: 20000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 26px;
+  background: var(--bg);
+  pointer-events: none;            /* never blocks clicks */
+  opacity: 1;
+  transition: opacity 0.3s ease;
+  /* Safety net: disappears by itself after ~2 seconds even if the script fails */
+  animation: splash-failsafe 0.35s ease 1.8s forwards;
+}
+
+#splash.hide {
+  opacity: 0;
+}
+
+.splash-logo {
+  width: 130px;
+  height: 130px;
+  overflow: visible;
+}
+
+/* loading bar: climbs to ~90% while the page loads, fills to 100% when it is ready */
+.splash-bar {
+  width: 140px;
+  height: 2px;
+  background: var(--border);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.splash-bar::after {
+  content: '';
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 1s cubic-bezier(0.22, 0.7, 0.2, 1);
+}
+
+#splash.run .splash-bar::after {
+  transform: scaleX(0.9);
+}
+
+#splash.done .splash-bar::after {
+  transform: scaleX(1);
+  transition-duration: 0.2s;
+}
+
+.splash-logo path {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* the two stars draw themselves, then the monogram fades in */
+.splash-star,
+.splash-star2 {
+  stroke: var(--accent-lt);
+  stroke-width: 1.6;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: splash-draw 0.6s ease forwards;
+}
+
+.splash-star2 {
+  stroke-width: 1.2;
+  animation-delay: 0.1s;
+}
+
+.splash-md {
+  stroke: var(--text);
+  stroke-width: 2.2;
+  opacity: 0;
+  animation: splash-fade 0.3s ease 0.3s forwards;
+}
+
+@keyframes splash-draw {
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes splash-fade {
+  to { opacity: 1; }
+}
+
+@keyframes splash-failsafe {
+  to { opacity: 0; visibility: hidden; }
+}
+
+
+/* =============================================================================
+   GEOMETRIC PATTERN (images/pattern-md.svg)
+   A faint Islamic geometric lattice with a small "MD" monogram inside every
+   other star. It stays still while the page content scrolls over it (like the
+   UniSIRAJ iStay system).
+   - Shows on every page behind the cards and sections
+   - NOT behind the homepage hero (the hero has its own solid background and
+     the particle network, so the two never compete)
+   - The SVG is only a stencil: its colour comes from the theme (--accent-lt)
+     and its strength from --pattern-opacity in theme-light.css / theme-dark.css
+   To remove it: delete this whole section.
+   (images/pattern.svg is the same lattice without the monogram, if ever needed.)
+   ============================================================================= */
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: var(--accent-lt);
+  opacity: var(--pattern-opacity, 0.06);
+  -webkit-mask: url("../images/pattern-md.svg") 0 0 / 200px 200px repeat;
+  mask: url("../images/pattern-md.svg") 0 0 / 200px 200px repeat;
+}
+
+/* everything else sits above the pattern */
+.page-wrapper,
+footer {
+  position: relative;
+  z-index: 1;
+}
+
+
+/* =============================================================================
+   FOOTER: solid and darker than the page
+   It has its own background, so the pattern and the page behind it do not show
+   through. Colours come from the --footer-* variables in the theme files.
+   ============================================================================= */
+
+footer {
+  background: var(--footer-bg);
+  border-top: 1px solid var(--footer-border);
+  padding-top: 36px;
+  padding-bottom: 36px;
+}
+
+.footer-copy {
+  color: var(--footer-text);
+}
+
+.footer-links a {
+  color: var(--footer-text);
+}
+
+.footer-links a:hover {
+  color: var(--footer-hover);
+}
+
+/* keep the social icons clear of the round back-to-top button */
+@media (min-width: 901px) {
+  .footer-inner {
+    padding-right: 64px;
+  }
+}
+
+
+/* =============================================================================
+   HEADER: nearly solid, a soft shadow once the page is scrolled, and a teal
+   underline under the link of the page you are on.
+   ============================================================================= */
+
+nav {
+  transition: box-shadow 0.25s ease;
+}
+
+nav.scrolled {
+  box-shadow: var(--nav-shadow, none);
+}
+
+.nav-links a:not(.nav-cta) {
+  position: relative;
+}
+
+.nav-links a.active::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -9px;
+  height: 2px;
+  background: var(--accent-lt);
+  border-radius: 2px;
+}
+
+
+/* =============================================================================
+   PROJECT LABELS: quiet text instead of pill badges
+   "Client Project · Live" is shown as small spaced capitals, with no coloured
+   background or border. The status (Live, Published) keeps the green text;
+   the project type is grey. The date loses its pill too.
+   ============================================================================= */
+
+.project-badge,
+.project-badge.sim,
+.project-badge.wip {
+  background: none;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.project-badge.sim {
+  color: var(--text-soft);
+}
+
+.project-badge.wip {
+  color: var(--warning);
+}
+
+/* a small dot between two labels */
+.project-badge + .project-badge::before {
+  content: '\00B7';
+  margin-right: 6px;
+  color: var(--text-soft);
+  font-weight: 400;
+}
+
+.project-date {
+  background: none;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  font-size: 12px;
+  color: var(--text-soft);
+}
+
+
+/* =============================================================================
+   CONTACT PAGE FIT
+   On a phone the long email address (plus the Copy button) was wider than the
+   screen, which stretched the whole page to the right. The columns may now
+   shrink and long text may wrap, so everything stays inside the screen.
+   ============================================================================= */
+
+.contact-grid > * {
+  min-width: 0;
+}
+
+@media (max-width: 900px) {
+  .contact-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.contact-card > div {
+  min-width: 0;
+}
+
+.contact-value {
+  overflow-wrap: anywhere;
+}
+
+
+/* =============================================================================
+   TOUCH SCREENS (phones and tablets have no mouse hover)
+   - The hover effects are switched off, so a tapped card does not stay
+     "lit up" until the next tap.
+   - Instead, a card gives a small press response while the finger is on it.
+   ============================================================================= */
+
+@media (hover: none) {
+  .project-card:hover,
+  .skill-card:hover,
+  .highlight-card:hover,
+  .contact-card:hover,
+  .hero-stat:hover {
+    transform: none;
+    box-shadow: var(--card-shadow, none);
+    border-color: var(--border);
+  }
+
+  .project-card:active,
+  .skill-card:active,
+  .highlight-card:active,
+  .contact-card:active {
+    scale: 0.985;
+    border-color: var(--accent-lt);
+  }
+
+  .project-card,
+  .skill-card,
+  .highlight-card,
+  .contact-card {
+    transition: scale 0.15s ease, border-color 0.15s ease, opacity 0.4s ease, transform 0.4s ease;
+  }
+}
