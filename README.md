@@ -1,6 +1,6 @@
 # Muhammad Rabiu — Personal Portfolio
 
-[![Portfolio Live](https://img.shields.io/badge/Portfolio-Live-10b981?style=flat-square&logo=vercel)](https://YOUR-VERCEL-URL)
+[![Portfolio Live](https://img.shields.io/badge/Portfolio-Live-10b981?style=flat-square&logo=vercel)](https://mrmataxuh.vercel.app/)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-2563eb?style=flat-square&logo=linkedin)](https://www.linkedin.com/in/muhammad-rabiu-iot-my/)
 [![GitHub](https://img.shields.io/badge/GitHub-Mataxuh-1a1a2e?style=flat-square&logo=github)](https://github.com/Mataxuh)
 [![Open to Work](https://img.shields.io/badge/Status-Open%20to%20Work-10b981?style=flat-square)](mailto:muhammadrabiumtz@gmail.com)
@@ -19,7 +19,7 @@ This is my personal portfolio website built with pure HTML, CSS, and JavaScript 
 
 ## Live Demo
 
-Visit: **[YOUR-VERCEL-URL]** *(update after deployment)*
+Visit: **[https://mrmataxuh.vercel.app/]**
 
 ---
 
@@ -122,7 +122,7 @@ In `pages/contact.html`, find the hidden `_next` field and replace `YOUR-VERCEL-
 
 ## Deployment
 
-This portfolio is deployed on [Vercel](https://vercel.com).
+This portfolio is deployed on [Vercel](https://mrmataxuh.vercel.app/).
 
 To deploy your own copy:
 1. Fork or clone this repository
@@ -145,7 +145,7 @@ but please do not copy the personal content (bio, projects, photos).
 - **Email:** muhammadrabiumtz@gmail.com
 - **LinkedIn:** [Muhammad Rabiu](https://www.linkedin.com/in/muhammad-rabiu-iot-my/)
 - **GitHub:** [@Mataxuh](https://github.com/Mataxuh)
-- **Portfolio:** [Live Site](https://YOUR-VERCEL-URL)
+- **Portfolio:** [Live Site](https://mrmataxuh.vercel.app/)
 
 ---
 
