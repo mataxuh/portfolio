@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8"/>
+  <!-- Apply the saved theme before anything is drawn -->
+  <script>try{var t=localStorage.getItem('theme');if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <meta name="theme-color" content="#EBEEF1"/>
   <meta name="description" content="Contact Muhammad Rabiu - Open to internships and collaborations"/>
@@ -14,6 +16,8 @@
   <link rel="stylesheet" href="../vendor/fonts/fonts.css"/>
   <link rel="stylesheet" href="../vendor/fontawesome/css/all.min.css"/>
   <link rel="stylesheet" href="../css/style.css"/>
+  <link rel="stylesheet" href="../css/theme-common.css"/>
+  <link rel="stylesheet" href="../css/theme-dark.css"/>
   <link rel="stylesheet" href="../css/theme-light.css"/>
   <script src="../vendor/vanilla-tilt/vanilla-tilt.min.js" defer></script>
 </head>
@@ -145,7 +149,7 @@
 
               <!-- Hidden fields for Formspree configuration -->
               <!-- Update _next to your live Vercel URL after deployment -->
-              <input type="hidden" name="_next" value="https://mrmataxuh.vercel.app//pages/contact.html?sent=true"/>
+              <input type="hidden" name="_next" value="https://mrmataxuh.vercel.app/pages/contact.html?sent=true"/>
               <input type="hidden" name="_subject" value="New message from your portfolio"/>
               <!-- Spam trap: real visitors never see or fill this field -->
               <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;"/>

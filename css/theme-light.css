@@ -7,8 +7,8 @@
    setting data-theme="dark" on <html> (see js/main.js).
    ============================================================================= */
 
-@import url("theme-common.css");
-@import url("theme-dark.css");
+
+
 
 :root,
 :root[data-theme="light"] {

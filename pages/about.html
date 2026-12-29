@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8"/>
+  <!-- Apply the saved theme before anything is drawn -->
+  <script>try{var t=localStorage.getItem('theme');if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <meta name="theme-color" content="#EBEEF1"/>
   <meta name="description" content="About Muhammad Rabiu - IT Support and IoT Developer"/>
@@ -19,6 +21,8 @@
 
   <!-- Main Stylesheet -->
   <link rel="stylesheet" href="../css/style.css"/>
+  <link rel="stylesheet" href="../css/theme-common.css"/>
+  <link rel="stylesheet" href="../css/theme-dark.css"/>
   <link rel="stylesheet" href="../css/theme-light.css"/>
 
   <!-- VanillaTilt — 3D card tilt effect -->

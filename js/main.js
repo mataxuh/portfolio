@@ -108,7 +108,7 @@ if (themeList) {
   requestAnimationFrame(() => requestAnimationFrame(() => splash.classList.add('run')));
 
   const shownAt  = performance.now();
-  const MIN_TIME = 700;   // shortest time the splash stays on screen (milliseconds)
+  const MIN_TIME = 400;   // shortest time the splash stays on screen (milliseconds)
 
   const hideSplash = () => {
     const wait = Math.max(0, MIN_TIME - (performance.now() - shownAt));
@@ -125,8 +125,7 @@ if (themeList) {
     }, wait);
   };
 
-  if (document.readyState === 'complete') hideSplash();
-  else window.addEventListener('load', hideSplash);
+  hideSplash();   // the page is already parsed here, no need to wait for every file
 })();
 
 
@@ -294,10 +293,15 @@ backTop.addEventListener('mouseleave', () => { backTop.style.background = 'var(-
       Smooth opacity transition when the page loads
    ============================================================================= */
 
-// Show the page as soon as the HTML is ready, instead of waiting for every image
-requestAnimationFrame(() => { document.body.style.opacity = '1'; });
-// Safety net: make sure it is visible once everything has loaded too
-window.addEventListener('load', () => { document.body.style.opacity = '1'; });
+// The page now shows as soon as it is ready (no fade), which makes navigation feel faster.
+
+// Fetch a page early when the visitor points at or presses its link (supported browsers only)
+if (window.HTMLScriptElement && HTMLScriptElement.supports && HTMLScriptElement.supports('speculationrules')) {
+  const rules = document.createElement('script');
+  rules.type = 'speculationrules';
+  rules.textContent = JSON.stringify({ prefetch: [{ where: { href_matches: '/*' }, eagerness: 'moderate' }] });
+  document.head.appendChild(rules);
+}
 
 
 /* =============================================================================
@@ -364,7 +368,7 @@ document.querySelectorAll('.copy-email-btn').forEach(btn => {
       Formspree redirects back to the contact page with ?sent=true
    ============================================================================= */
 
-if (window.location.search.includes('sent=true')) {
+function showSentToast() {
   const toast = document.createElement('div');
   toast.style.cssText = `
     position: fixed;
@@ -384,10 +388,44 @@ if (window.location.search.includes('sent=true')) {
   `;
   toast.innerHTML = '<i class="fa-solid fa-circle-check"></i> Message sent! I will get back to you soon.';
   document.body.appendChild(toast);
+  toast.setAttribute('role', 'status');
   setTimeout(() => toast.remove(), 5000);
+}
 
+if (window.location.search.includes('sent=true')) {
+  showSentToast();
   // Clean the URL so the toast doesn't show on refresh
   window.history.replaceState({}, document.title, window.location.pathname);
+}
+
+// Send the form in the background so the visitor stays on this page
+// instead of seeing Formspree's own "Thanks" screen
+const contactForm = document.querySelector('form[action^="https://formspree.io/"]');
+
+if (contactForm) {
+  contactForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const button   = contactForm.querySelector('.form-submit');
+    const original = button.innerHTML;
+    button.disabled    = true;
+    button.textContent = 'Sending...';
+
+    try {
+      const response = await fetch(contactForm.action, {
+        method : 'POST',
+        body   : new FormData(contactForm),
+        headers: { 'Accept': 'application/json' }
+      });
+      if (!response.ok) throw new Error('Not sent');
+      contactForm.reset();
+      showSentToast();
+    } catch (err) {
+      alert('Sorry, your message could not be sent. Please try again, or email muhammadrabiumtz@gmail.com.');
+    }
+
+    button.disabled  = false;
+    button.innerHTML = original;
+  });
 }
 
 /* =============================================================================
