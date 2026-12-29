@@ -411,10 +411,16 @@ if (contactForm) {
     button.disabled    = true;
     button.textContent = 'Sending...';
 
+    // Put the sender's name (and subject, if given) in the email subject line
+    const data    = new FormData(contactForm);
+    const sender  = (data.get('name') || '').toString().trim();
+    const topic   = (data.get('subject') || '').toString().trim();
+    if (sender) data.set('_subject', 'Portfolio enquiry from ' + sender + (topic ? ': ' + topic : ''));
+
     try {
       const response = await fetch(contactForm.action, {
         method : 'POST',
-        body   : new FormData(contactForm),
+        body   : data,
         headers: { 'Accept': 'application/json' }
       });
       if (!response.ok) throw new Error('Not sent');
