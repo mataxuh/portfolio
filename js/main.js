@@ -363,33 +363,34 @@ document.querySelectorAll('.copy-email-btn').forEach(btn => {
 
 
 /* =============================================================================
-   8. SUCCESS TOAST — Formspree Form Submission
-      Shows a green toast notification after form is submitted and
-      Formspree redirects back to the contact page with ?sent=true
+   8. SUCCESS MESSAGE — Formspree Form Submission
+      Shows a confirmation in place of the form after a message is sent
    ============================================================================= */
 
 function showSentToast() {
-  const toast = document.createElement('div');
-  toast.style.cssText = `
-    position: fixed;
-    top: 80px; right: 24px;
-    background: #10b981;
-    color: #fff;
-    padding: 14px 22px;
-    border-radius: 8px;
-    font-size: 14px;
-    font-weight: 500;
-    z-index: 9999;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    animation: slideIn 0.3s ease;
-  `;
-  toast.innerHTML = '<i class="fa-solid fa-circle-check"></i> Message sent! I will get back to you soon.';
-  document.body.appendChild(toast);
-  toast.setAttribute('role', 'status');
-  setTimeout(() => toast.remove(), 5000);
+  // Replaces the form with a confirmation that stays until the visitor closes it
+  const form = document.querySelector('form[action^="https://formspree.io/"]');
+  if (!form) return;
+
+  const panel = document.createElement('div');
+  panel.setAttribute('role', 'status');
+  panel.setAttribute('tabindex', '-1');
+  panel.style.cssText = 'text-align:center;padding:40px 12px;';
+  panel.innerHTML =
+    '<i class="fa-solid fa-circle-check" style="font-size:48px;color:var(--success);"></i>' +
+    '<h4 style="font-size:20px;margin:18px 0 8px;">Message sent</h4>' +
+    '<p style="color:var(--text-soft);margin-bottom:24px;">Thank you for reaching out. I will reply to the email address you gave.</p>' +
+    '<button type="button" class="btn btn-outline">Send another message</button>';
+
+  panel.querySelector('button').addEventListener('click', () => {
+    panel.remove();
+    form.style.display = '';
+  });
+
+  form.style.display = 'none';
+  form.after(panel);
+  panel.focus({ preventScroll: true });
+  panel.scrollIntoView({ block: 'center', behavior: 'smooth' });
 }
 
 if (window.location.search.includes('sent=true')) {
